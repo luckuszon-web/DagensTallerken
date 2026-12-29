@@ -110,6 +110,22 @@ export default function (cfg) {
     return { afdelinger, varer: Object.fromEntries(varer.map(({ id, ord, ...v }) => [id, v])), retter };
   });
 
+  // Tøm køleskabet: [adresse, titel, mærker, varer]. En vare er et nummer i listen, eller forfatterens tekst, når den er ukendt eller hører til en bred gruppe.
+  cfg.addFilter("koeleskabsdata", (alle) => {
+    const liste = varer.filter((v) => v.afdeling !== "vand"), nr = new Map(liste.map((v, i) => [v.id, i])), kort = (t) => t.replace(/\*/g, "").split(/[,(]|\s(?:eller|til|samt|fra)\s/)[0].trim().toLowerCase();
+    return { varer: liste.map(({ id, navn, vaegt, basis, afdeling, ord }) => ({ id, navn, vaegt, basis: Number(basis || afdeling === "krydderi"), ord })),
+      retter: alle.filter(({ data: d }) => d.type === "opskrift" && d.ingredienser).map((p) => {
+        const set = new Map();
+        for (const { navn } of p.data.ingredienser.flatMap((g) => g.punkter)) {
+          if (/^\s*(evt|eventuelt)\b/i.test(navn)) continue;
+          const id = genkend(navn), v = varer.find((x) => x.id === id);
+          if (v?.afdeling === "vand") continue;
+          if (!v) set.set(kort(navn), kort(navn)); else if (v.samlet) set.set(`${id}:${kort(navn)}`, [nr.get(id), kort(navn)]); else set.set(id, nr.get(id));
+        }
+        return [p.fileSlug, p.data.title, Number(p.data.kategorier.includes("aftensmad")) + 2 * Number(p.data.kategorier.includes("30-minutter")), [...set.values()].filter((x) => x !== "")];
+      }) };
+  });
+
   cfg.addCollection("opskrifter", (api) => api.getFilteredByGlob("src/opskrifter/*.md").sort((a, b) => b.data.dato - a.data.dato || a.fileSlug.localeCompare(b.fileSlug)));
 
   return { dir: { input: "src", output: "_site" }, templateFormats: ["njk", "md"], markdownTemplateEngine: false };

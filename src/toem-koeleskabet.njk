@@ -1,0 +1,32 @@
+---
+layout: layouts/side.njk
+permalink: /toem-koeleskabet/
+title: Tøm køleskabet
+metaTitle: Tøm køleskabet, find en ret med det du har | Dagens tallerken
+description: Skriv, hvad du har i køleskabet, og find opskrifter, der bruger mest muligt af det. Du kan se med det samme, hvad du mangler.
+intro: Skriv, hvad du har. Så finder jeg de retter, der bruger mest af det, og siger, hvad du mangler.
+script: koeleskab.js
+templateEngineOverride: njk
+stier: []
+---
+<noscript><p>Siden kræver JavaScript. Du kan i stedet se <a href="/alle-opskrifter/">alle opskrifter</a>.</p></noscript>
+<div data-app hidden>
+  <form class="har-felt" data-form>
+    <label class="skjult" for="har">Hvad har du i køleskabet?</label>
+    <input class="tekstfelt" id="har" list="varer" autocomplete="off" enterkeyhint="done" placeholder="Fx squash, fløde og bacon">
+    <datalist id="varer"></datalist>
+    <button class="knap" type="submit">Tilføj</button>
+  </form>
+  <p class="besked" role="status" data-besked hidden></p>
+  <ul class="har-liste" data-har aria-label="Det har du"></ul>
+  <div class="hurtigvalg"><p data-hurtig-titel>Vælg det, du har</p><ul class="har-liste" data-hurtig></ul></div>
+  <ul class="valg valg-raekke" data-valg hidden>
+    <li><label><input type="checkbox" name="aftensmad" checked><span>Kun aftensmad</span></label></li>
+    <li><label><input type="checkbox" name="hurtig"><span>Klar på 30 minutter</span></label></li>
+    <li><label><input type="checkbox" name="udenbasis"><span>Jeg har ikke basisvarer hjemme</span></label></li>
+  </ul>
+  <div class="linje" data-top hidden><p class="tal" role="status" data-tal></p><button class="knap-stille" type="button" data-nulstil>Begynd forfra</button></div>
+  <ul class="gitter" data-liste></ul>
+  <p class="flere-midt" hidden><button class="knap" type="button" data-flere>Vis flere retter</button></p>
+  <p class="note" data-basisnote hidden>Olie, mel, krydderier og andre varer fra <a href="/basislager/">basislageret</a> regnes med som noget, du har.</p>
+</div>

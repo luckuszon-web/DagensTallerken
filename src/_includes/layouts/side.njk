@@ -7,3 +7,4 @@
 </div>
 <div class="ramme side">{{ content | safe }}</div>
 {% endblock %}
+{% block scripts %}{% if script %}<script type="module" src="/assets/js/{{ script }}?v={{ build }}"></script>{% endif %}{% endblock %}
