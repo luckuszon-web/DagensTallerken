@@ -220,14 +220,6 @@ th { font-weight: 700; }
 .ugeplan .knapper { justify-content: center; margin-top: auto; }
 .ugeplan .knap-stille { min-height: 44px; padding: 6px 18px; }
 .deles { margin-top: 28px; font-weight: 700; }
-.ugens-tilbud { margin-top: 36px; }
-.ugens-tilbud > p { margin-block: 4px 14px; }
-.tilbud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.tilbud button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 12px 16px; border: 1.5px solid var(--linje); border-radius: var(--rund); background: var(--hvid); text-align: left; line-height: 1.3; }
-.tilbud button:hover, .tilbud button[aria-pressed=true] { border-color: var(--tekst); }
-.tilbud button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--tekst); }
-.tilbud strong, .tilbud small { display: block; }
-.tilbud small { color: var(--daempet); font-size: 1rem; }
 .seddel { margin-bottom: 56px; }
 .seddel-indre { padding: clamp(20px, 3vw, 36px); border-radius: var(--rund); background: var(--beige); }
 .seddel-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
@@ -241,7 +233,6 @@ th { font-weight: 700; }
 .seddel label { display: flex; gap: 12px; padding-block: 9px; line-height: 1.3; cursor: pointer; }
 .seddel input[type=checkbox] { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--tekst); }
 .seddel label:has(:checked) { color: var(--daempet); text-decoration: line-through; }
-.seddel small { display: block; color: var(--daempet); font-size: 1rem; }
 .egen { display: flex; gap: 10px; max-width: 460px; margin-top: 22px; }
 
 /* Bund */
@@ -307,8 +298,6 @@ th { font-weight: 700; }
   .ugeplan h2 { font-size: 1.2rem; }
   .grund { margin-block: 4px 10px; }
   .ugeplan .knapper { justify-content: start; }
-  .tilbud { grid-template-columns: 1fr 1fr; }
-  .tilbud button { padding: 10px 12px; }
   .seddel { padding-inline: 0; margin-bottom: 36px; }
   .seddel-indre { padding-inline: var(--kant); border-radius: 0; }
   .seddel-top .knapper { margin-left: 0; }
@@ -333,7 +322,7 @@ th { font-weight: 700; }
   .fremgang li { padding-left: 24px; font-size: 11pt; }
   .fremgang li::before { top: 4px; font-size: 11pt; }
   .fremgang li, tr { break-inside: avoid; }
-  .madplan .filtre, .madplan .linje, .madplan .knapper, .ugens-tilbud, .deles, .grund, .madplan .tallerken, .egen, .eksempel, .om-madplan, .side-top .intro { display: none !important; }
+  .madplan .filtre, .madplan .linje, .madplan .knapper, .deles, .grund, .madplan .tallerken, .egen, .eksempel, .om-madplan, .side-top .intro { display: none !important; }
   .madplan .oversigt, .ugeplan { display: block; padding: 0; }
   .ugeplan li { display: flex; flex-direction: row; gap: .4cm; padding: 0; border: 0 !important; text-align: left; }
   .ugeplan .dag { width: 2.2cm; }
@@ -343,6 +332,5 @@ th { font-weight: 700; }
   .seddel-lister { columns: 3; column-gap: .8cm; }
   .seddel label { padding-block: 2px; gap: 6px; }
   .seddel input[type=checkbox] { width: 12px; height: 12px; }
-  .seddel small { font-size: 9pt; }
-  th, td { padding-block: 2px; }
+    th, td { padding-block: 2px; }
 }

@@ -1,41 +1,35 @@
 // Viser madplanen. Selve beregningen ligger i plan.js.
-import { aktive, bedste, deltes, fraLink, indkoeb, lavPlan, tilLink } from "./plan.js";
+import { deltes, fraLink, indkoeb, lavPlan, raavarer, tilLink } from "./plan.js";
 
 const $ = (v) => document.querySelector(v), rod = new URL("../../", import.meta.url), NOEGLE = "madplan";
 const DAGE = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
 const el = (tag, egenskaber = {}, ...boern) => { const e = Object.assign(document.createElement(tag), egenskaber); e.append(...boern); return e; };
 const og = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} og ${l.at(-1)}`;
-const kr = (n) => `${n.toLocaleString("da-DK", { minimumFractionDigits: n % 1 ? 2 : 0 })} kr.`;
 const personerTekst = (n) => `${n} ${n === 1 ? "person" : "personer"}`;
 
-const alleTilbud = JSON.parse($("#tilbudsdata").textContent).tilbud, nu = new Date();
+const nu = new Date();
 const dato = `${nu.getFullYear()}-${String(nu.getMonth() + 1).padStart(2, "0")}-${String(nu.getDate()).padStart(2, "0")}`;
-const form = $("#filtre"), butikker = [...new Set(aktive(alleTilbud, dato).map((t) => t.butik))].sort((a, b) => a.localeCompare(b, "da"));
-const start = () => ({ pladser: Array(5).fill(null), laast: [], personer: 4, oensker: [], fravalgt: [], skal: [], streget: [], egne: [] });
+const form = $("#filtre");
+const start = () => ({ pladser: Array(5).fill(null), laast: [], personer: 4, oensker: [], streget: [], egne: [] });
 const laes = () => { try { const g = JSON.parse(localStorage.getItem(NOEGLE)); return g && Array.isArray(g.pladser) ? { ...start(), ...g } : null; } catch { return null; } };
 const gem = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(t)); } catch { /* Privat vindue: planen virker, men huskes ikke. */ } };
-let t = laes() ?? start(), data, plan = [], tilbud = [], vist = []; // vist: retter, der er byttet væk
+let t = laes() ?? start(), data, plan = [], vist = []; // vist: retter, der er byttet væk
 
-form.querySelector("[data-butikker] ul").append(...butikker.map((b) => el("li", {}, el("label", {}, el("input", { type: "checkbox", name: "butik", value: b }), el("span", { textContent: b })))));
-form.querySelector("[data-butikker]").hidden = butikker.length < 2;
 const saetForm = () => form.querySelectorAll("input").forEach((i) => {
-  i.checked = i.name === "aftener" ? Number(i.value) === t.pladser.length : i.name === "butik" ? !t.fravalgt.includes(i.value) : t.oensker.includes(`${i.name}:${i.value}`);
+  i.checked = i.name === "aftener" ? Number(i.value) === t.pladser.length : t.oensker.includes(`${i.name}:${i.value}`);
 });
 
 function beregn(pladser) {
-  const valgte = butikker.filter((b) => !t.fravalgt.includes(b));
-  tilbud = valgte.length ? aktive(alleTilbud, dato, valgte) : [];
-  t.skal = t.skal.filter((v) => tilbud.some((x) => x.vare === v));
-  plan = lavPlan({ ...data, tilbud, pladser, oensker: t.oensker, skal: t.skal, undgaa: vist, froe: Math.floor(Math.random() * 1e9), dato });
-  t.pladser = plan.map((p) => p?.ret.s ?? null);
+  plan = lavPlan({ ...data, pladser, oensker: t.oensker, undgaa: vist, froe: Math.floor(Math.random() * 1e9), dato });
+  t.pladser = plan.map((p) => p?.s ?? null);
   t.laast = t.laast.filter((s) => t.pladser.includes(s));
 }
 const kunLaaste = () => t.pladser.map((s) => (t.laast.includes(s) ? s : null));
 
-function visRet(p, n) {
-  const { ret } = p, url = new URL(`${ret.s}/`, rod).href, laast = t.laast.includes(ret.s), [foerste, ...andre] = p.tilbud;
+function visRet(ret, n) {
+  const url = new URL(`${ret.s}/`, rod).href, laast = t.laast.includes(ret.s), navne = raavarer(ret, data.varer).slice(0, 4).map((v) => data.varer[v].navn.toLowerCase()), tid = ret.k.includes("tid:30") ? "30 minutter" : "";
   const billede = el("a", { className: "tallerken", href: url, tabIndex: -1, ariaHidden: "true" }, el("img", { src: new URL(`assets/img/opskrifter/${ret.s}-480.webp`, rod).href, alt: "", width: 480, height: 480 }));
-  const grund = foerste ? `${data.varer[foerste.vare].navn} til ${kr(foerste.pris)} i ${foerste.butik.replaceAll(" ", "\u00a0")}${andre.length ? `, og ${og(andre.slice(0, 3).map((a) => data.varer[a.vare].navn.toLowerCase()))} på tilbud` : ""}` : "Valgt efter jeres ønsker";
+  const liste = og(navne), grund = [liste && liste[0].toUpperCase() + liste.slice(1), tid].filter(Boolean).join(". ");
   const behold = el("button", { className: "knap-stille", type: "button", textContent: laast ? "Beholdes" : "Behold" }), byt = el("button", { className: "knap-stille", type: "button", textContent: "Byt", disabled: laast });
   behold.setAttribute("aria-pressed", String(laast)); behold.setAttribute("aria-label", `Behold ${ret.t}`); byt.setAttribute("aria-label", `Byt ${ret.t}`);
   behold.dataset.behold = n; byt.dataset.byt = n;
@@ -51,7 +45,6 @@ function visSeddel() {
     tekst.append(l.maengde && !/^[A-ZÆØÅ]{2}/.test(l.navn) ? l.navn[0].toLowerCase() + l.navn.slice(1) : l.navn);
     if (l.hver) tekst.append(` à ${l.hver}`);
     if (l.evt) tekst.append(", hvis du vil");
-    if (l.tilbud) tekst.append(el("small", { textContent: `${l.tilbud.maengde ? `${l.tilbud.maengde} til ` : ""}${kr(l.tilbud.pris)}` }));
     return el("li", {}, el("label", {}, boks, tekst));
   })))));
   $("[data-personer]").textContent = personerTekst(t.personer);
@@ -60,20 +53,13 @@ function visSeddel() {
 }
 
 function vis() {
-  const retter = plan.filter(Boolean), aftener = new Map();
+  const retter = plan.filter(Boolean);
   $("[data-uge]").replaceChildren(...plan.flatMap((p, n) => (p ? [visRet(p, n)] : [])));
   $("[data-status]").textContent = `${retter.length} ${retter.length === 1 ? "aften" : "aftener"}`;
   const mangler = plan.length - retter.length, tom = $("[data-tom]");
   tom.hidden = !mangler; tom.textContent = !mangler ? "" : retter.length ? `Kun ${retter.length} ${retter.length === 1 ? "ret" : "retter"} passer til alle jeres ønsker. Fjern et ønske for at fylde resten af ugen.` : "Ingen retter passer til alle jeres ønsker. Prøv at fjerne et af dem.";
-  plan.forEach((p, n) => p?.tilbud.forEach((x) => aftener.set(x.vare, [...(aftener.get(x.vare) ?? []), DAGE[n].toLowerCase()])));
   const delt = deltes(plan, data.varer).sort((a, b) => data.varer[b.vare].vaegt - data.varer[a.vare].vaegt)[0], linje = $("[data-deles]");
   linje.hidden = !delt; linje.textContent = delt ? `Ét køb, flere middage: ${data.varer[delt.vare].navn.toLowerCase()} bruges ${og(delt.aftener.map((n) => DAGE[n].toLowerCase()))}.` : "";
-  $("[data-tilbudsdel]").hidden = !tilbud.length;
-  $("[data-tilbud]").replaceChildren(...[...bedste(tilbud).values()].sort((a, b) => data.varer[b.vare].vaegt - data.varer[a.vare].vaegt).map((x) => {
-    const brugt = aftener.get(x.vare), knap = el("button", { type: "button" }, el("strong", { textContent: x.navn }), el("span", { textContent: `${kr(x.pris)}${x.maengde ? ` for ${x.maengde}` : ""}` }), el("small", { textContent: `${x.foer ? `Før ${kr(x.foer)}, ` : ""}${x.butik}` }), el("small", { textContent: brugt ? `Bruges ${og(brugt)}` : "Ikke med i planen" }));
-    knap.dataset.vare = x.vare; knap.setAttribute("aria-pressed", String(t.skal.includes(x.vare)));
-    return el("li", {}, knap);
-  }));
   $("[data-aabn-filtre]").textContent = t.oensker.length ? `Tilpas (${t.oensker.length})` : "Tilpas";
   $("[data-seddel]").hidden = !retter.length;
   visSeddel(); gem();
@@ -87,7 +73,6 @@ form.addEventListener("change", ({ target: i }) => {
     const n = Number(i.value); // Behold dem, der er der, og fyld kun op.
     beregn(Array.from({ length: n }, (_, k) => t.pladser[k] ?? null));
   } else {
-    t.fravalgt = [...form.querySelectorAll("[name=butik]:not(:checked)")].map((b) => b.value);
     t.oensker = [...form.querySelectorAll("[name=tid]:checked, [name=behov]:checked, [name=raavare]:checked, [name=type]:checked")].map((b) => `${b.name}:${b.value}`);
     vist = []; beregn(kunLaaste());
   }
@@ -104,22 +89,6 @@ $("[data-uge]").addEventListener("click", ({ target }) => {
     t.laast = t.laast.includes(s) ? t.laast.filter((x) => x !== s) : [...t.laast, s]; vis(); fokus(`[data-behold="${behold}"]`);
   }
 });
-// Et tilbud, der skal med, skubber én ret ud: helst en, der ikke selv bruger noget, der er bedt om.
-$("[data-tilbud]").addEventListener("click", ({ target }) => {
-  const vare = target.closest("[data-vare]")?.dataset.vare;
-  if (!vare) return;
-  const harDen = plan.some((p) => p?.tilbud.some((x) => x.vare === vare));
-  if (t.skal.includes(vare)) t.skal = t.skal.filter((v) => v !== vare);
-  else {
-    t.skal.push(vare);
-    if (!harDen) {
-      const fri = plan.map((p, n) => ({ n, laast: t.laast.includes(p?.ret.s), krav: p?.tilbud.filter((x) => t.skal.includes(x.vare)).length ?? 0, antal: p?.tilbud.length ?? 0 })).filter((x) => !x.laast).sort((a, b) => a.krav - b.krav || a.antal - b.antal)[0];
-      if (fri) beregn(t.pladser.map((s, n) => (n === fri.n ? null : s)));
-    }
-  }
-  vis(); fokus(`[data-vare="${vare}"]`);
-});
-
 $("[data-faerre]").addEventListener("click", () => { t.personer--; visSeddel(); gem(); });
 $("[data-fler]").addEventListener("click", () => { t.personer++; visSeddel(); gem(); });
 $("[data-lister]").addEventListener("change", ({ target: i }) => { t.streget = i.checked ? [...t.streget, i.value] : t.streget.filter((x) => x !== i.value); gem(); });

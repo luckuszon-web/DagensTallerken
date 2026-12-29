@@ -6,9 +6,7 @@
 <div class="ramme side-top">
   <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a></nav>
   <h1>{{ title }}</h1>
-  <p class="intro">Tilbuddene vælger retterne. Byt dem, I ikke har lyst til, og gå i butikken med en færdig indkøbsseddel.</p>
-  {% if tilbud.eksempel %}<p class="eksempel">Tilbuddene her er eksempler. Butikker og priser er ikke rigtige endnu.</p>
-  {% else %}<p class="eksempel">Tilbuddene er hentet {{ tilbud.hentet | dansk }}. Tjek prisen i butikken.</p>{% endif %}
+  <p class="intro">Få forslag til ugens aftensmad. Byt dem, I ikke har lyst til, og gå i butikken med en færdig indkøbsseddel.</p>
 </div>
 <noscript><p class="ramme eksempel">Madplanen kræver JavaScript. Du kan i stedet se al <a href="/alle-opskrifter/aftensmad/">aftensmad</a>.</p></noscript>
 <div class="ramme oversigt" data-app hidden>
@@ -16,7 +14,6 @@
     <div class="filtre-top"><h2>Tilpas</h2><button class="ikonknap" type="button" data-luk-filtre aria-label="Luk"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <div class="filtre-indhold">
       <fieldset><legend>Hvor mange aftener?</legend><div class="aftener">{% for n in [3, 5, 7] %}<label><input type="radio" name="aftener" value="{{ n }}"{% if n == 5 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
-      <fieldset data-butikker><legend>Hvor handler I?</legend><ul class="valg"></ul></fieldset>
       <fieldset><legend>Hvad skal maden kunne?</legend><ul class="valg">{{ valg("tid", "30", "Klar på 30 minutter") }}{% for f in filtre.behov %}{% if f.id != "rester" %}{{ valg("behov", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
       <fieldset><legend>Hvad har I lyst til?</legend><ul class="valg">{% for f in filtre.raavare %}{% if loop.index < 6 %}{{ valg("raavare", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
       <fieldset><legend>Hvilken slags ret?</legend><ul class="valg">{% for t in ["vegetarisk", "gryderetter", "pasta-og-nudler", "ovnret", "one-pot", "asiatisk", "tex-mex", "maaltidssalat", "klassisk", "sundere-mad"] %}{{ valg("type", t, katalog[t].navn) }}{% endfor %}</ul></fieldset>
@@ -32,7 +29,6 @@
     <p class="tom" data-tom hidden></p>
     <ol class="ugeplan" data-uge></ol>
     <p class="deles" data-deles hidden></p>
-    <section class="ugens-tilbud" data-tilbudsdel><h2>Ugens tilbud</h2><p>Tryk på det, du gerne vil bruge, så kommer det med i planen.</p><ul class="tilbud" data-tilbud></ul></section>
   </div>
 </div>
 <section class="ramme seddel" data-seddel hidden>
@@ -49,13 +45,12 @@
 <section class="ramme mere med-overskrift om-madplan">
   <h2>Sådan bliver planen lagt</h2>
   <div class="broedtekst">
-    <p>Først finder siden de opskrifter, der bruger varer på tilbud i de butikker, du har valgt. Kød og fisk vejer tungest, fordi det er der, der er flest penge at hente. Grøntsager og mejerivarer på tilbud trækker også op.</p>
-    <p>Derefter kigger den på hele ugen. Har du købt kylling eller spidskål til én aften, vælger den gerne en ret mere, der bruger resten. Der kommer højst to retter med samme slags kød, medmindre du selv beder om det.</p>
+    <p>Siden vælger blandt sidens egne opskrifter på aftensmad og holder sig til det, I har valgt.</p>
+    <p>Derefter kigger den på hele ugen. Har I købt spidskål eller hakket oksekød til én aften, vælger den gerne en ret mere, der bruger resten. Der kommer højst to retter med samme slags kød, medmindre I selv beder om det.</p>
     <p>Indkøbssedlen lægger samme vare sammen på tværs af retterne. Det, de fleste har i skabet, står for sig selv, så du lige kan tjekke efter. Listen bygger på mit <a href="/basislager/">basislager</a>.</p>
     <p>Dine valg gemmes kun i din egen browser. Du skal ikke oprette dig.</p>
   </div>
 </section>
 </div>
-<script type="application/json" id="tilbudsdata">{{ tilbud | json | safe }}</script>
 {% endblock %}
 {% block scripts %}<script type="module" src="/assets/js/madplan.js?v={{ build }}"></script>{% endblock %}

@@ -1,4 +1,4 @@
-// Genkender en vare i en ingrediens eller et tilbud ud fra src/_data/varer.json. Det længste søgeord vinder.
+// Genkender en vare i en ingrediens ud fra src/_data/varer.json. Det længste søgeord vinder.
 import fs from "node:fs";
 export const { varer, afdelinger } = JSON.parse(fs.readFileSync("src/_data/varer.json", "utf8"));
 const ren = (s) => s.toLowerCase().replace(/é|è/g, "e").replace(/\([^)]*\)/g, " ").replace(/\*/g, "").replace(/[^a-zæøå0-9% ]+/g, " ").replace(/\s+/g, " ").trim();

@@ -8,7 +8,6 @@
     "check": "node scripts/check.mjs",
     "test": "node --test test/*.test.mjs && eleventy && node scripts/check.mjs",
     "preview": "npm test && node scripts/preview.mjs",
-    "tilbud": "node scripts/tilbud.mjs",
     "gamle-adresser": "node scripts/gamle-adresser.mjs",
     "import": "node scripts/importer.mjs"
   },
