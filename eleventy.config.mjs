@@ -1,10 +1,11 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import fs from "node:fs";
-import { PROEVE, ALLE } from "./proeve.mjs";
+import viderestillinger from "./src/_data/viderestillinger.js";
 import { dagensNummer } from "./src/assets/js/dagens.js";
 
 const billeder = JSON.parse(fs.readFileSync("src/_data/billeder.json", "utf8"));
+const gamle = JSON.parse(fs.readFileSync("src/_data/gamleadresser.json", "utf8")), nyAdresse = new Map(viderestillinger.filter(([fra]) => !/[*:]/.test(fra)));
 const emner = JSON.parse(fs.readFileSync("src/_data/emnenavne.json", "utf8"));
 // Retter, der kan være dagens forslag: aftensmad med fuld opskrift, og ikke bundet til jul eller grillsæson.
 const mulige = (liste) => liste.filter(({ data: d }) => d.type === "opskrift" && d.ingredienser && d.kategorier.includes("aftensmad") && ![...d.kategorier, ...(d.emner ?? [])].some((x) => ["grill", "sommer", "jul"].includes(x)));
@@ -33,11 +34,19 @@ export default function (cfg) {
   cfg.addFilter("hovedkategori", (slugs, katalog) => slugs.map((s) => katalog[s]).find((k) => k && !k.under));
   cfg.addFilter("dagens", (liste) => { const m = mulige(liste); return m[dagensNummer(m.length)]; });
   // Mærkater, som filtrene på oversigtssiden slår op i.
-  cfg.addFilter("filtertegn", ({ data: { kategorier = [], emner = [] } }, f) => [
+  cfg.addFilter("filtertegn", ({ data: { kategorier = [], emner = [] } }, f, under = [], medEmner) => [
     ...(kategorier.includes("30-minutter") ? ["tid:30"] : []),
-    ...f.type.filter((t) => kategorier.includes(t)).map((t) => `type:${t}`),
+    ...under.filter((u) => kategorier.includes(u.slug)).map((u) => `type:${u.slug}`),
     ...["raavare", "behov"].flatMap((g) => f[g].filter((x) => x.emner.some((e) => emner.includes(e))).map((x) => `${g}:${x.id}`)),
+    ...(medEmner ? emner.map((e) => `emne:${e}`) : []),
   ].join(" "));
+  // Kun de valg, der kan skille retterne på netop denne oversigt.
+  cfg.addFilter("filtervalg", (retter, f, under) => {
+    const skiller = (test) => { const n = retter.filter(({ data: d }) => test(d.kategorier ?? [], d.emner ?? [])).length; return n > 0 && n < retter.length; };
+    return { tid: skiller((k) => k.includes("30-minutter")), type: under.filter((u) => u.slug !== "30-minutter" && skiller((k) => k.includes(u.slug))),
+      ...Object.fromEntries(["raavare", "behov"].map((g) => [g, f[g].filter((x) => skiller((_, e) => x.emner.some((y) => e.includes(y))))])) };
+  });
+  cfg.addFilter("brugteEmner", (retter) => [...new Set(retter.flatMap((p) => p.data.emner ?? []))].map((e) => { const n = emner[e] ?? e; return { id: e, navn: n[0].toUpperCase() + n.slice(1) }; }).sort((a, b) => a.navn.localeCompare(b.navn, "da")));
 
   // JSON-LD
   cfg.addFilter("stiSchema", (stier, titel, url, base) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -65,25 +74,26 @@ export default function (cfg) {
   });
 
   // [[slug]] i brødteksten bliver til et kort, der henviser til en anden opskrift.
-  cfg.addFilter("henvisninger", (html, alle) => html.replace(/<p>((?:\s*\[\[[^\]]+\]\]\s*)+)<\/p>/g, (_, s) => [...s.matchAll(/\[\[([^\]]+)\]\]/g)].map(([, slug]) => {
+  // Links til gamle adresser peger direkte på den nye. Er siden væk, beholdes kun teksten.
+  const retLinks = (html) => html.replace(/<a href="(\/[^"#?]*)([^"]*)"[^>]*>(.*?)<\/a>/gs, (hel, sti, rest, indre) => {
+    const emne = sti.match(/^\/tag\/([^/]+)/)?.[1], til = emne ? `/alle-opskrifter/?emne=${emne}` : nyAdresse.get(sti);
+    return gamle[sti] === null || gamle[decodeURI(sti)] === null ? indre : til ? `<a href="${til}${emne ? "" : rest}">${indre}</a>` : hel;
+  });
+  cfg.addFilter("retLinks", retLinks);
+  cfg.addFilter("henvisninger", (html, alle) => retLinks(html).replace(/<p>((?:\s*\[\[[^\]]+\]\]\s*)+)<\/p>/g, (_, s) => [...s.matchAll(/\[\[([^\]]+)\]\]/g)].map(([, s]) => {
+    const slug = (nyAdresse.get(`/${s}/`) ?? s).replaceAll("/", "");
     const p = alle.find((x) => x.fileSlug === slug);
     return p ? `<a class="henvisning" href="/${slug}/"><img src="${p.data.billede.fil.replace(/\.webp$/, "-480.webp")}" alt="" width="96" height="96" loading="lazy"><span>${p.data.title}</span></a>` : "";
-  }).join("")).replace(/<img (?![^>]*width=)src="([^"]+)"/g, (hel, src) => billeder[src] ? `<img width="${billeder[src][0]}" height="${billeder[src][1]}" src="${src}"` : hel));
+  }).join("")).replace(/<figure><img src="([^"]+)".*?<\/figure>/gs, (hel, src) => (billeder[src] ? hel : "")).replace(/<img (?![^>]*width=)src="([^"]+)"/g, (hel, src) => billeder[src] ? `<img width="${billeder[src][0]}" height="${billeder[src][1]}" src="${src}"` : hel));
 
   // Søgeindeks: [slug, titel, klar på 30 minutter, kan være dagens forslag, søgeord]
   cfg.addFilter("soegeindeks", (alle) => {
     const m = new Set(mulige(alle));
-    return { bygget: ALLE ? null : PROEVE, retter: alle.map((p) => [p.fileSlug, p.data.title, Number(p.data.kategorier.includes("30-minutter")), Number(m.has(p)),
+    return { retter: alle.map((p) => [p.fileSlug, p.data.title, Number(p.data.kategorier.includes("30-minutter")), Number(m.has(p)),
       [...new Set([...(p.data.emner ?? []).map((e) => emner[e] ?? e), ...(p.data.ingredienser ?? []).flatMap((g) => g.punkter.map((i) => i.navn))].join(" ").toLowerCase().match(/[a-zæøåéè]{3,}/g) ?? [])].join(" ")]) };
   });
 
   cfg.addCollection("opskrifter", (api) => api.getFilteredByGlob("src/opskrifter/*.md").sort((a, b) => b.data.dato - a.data.dato || a.fileSlug.localeCompare(b.fileSlug)));
-
-  // Så længe kun prøvesiderne er bygget, peger alle andre interne links på den nuværende side.
-  cfg.addTransform("proevelinks", function (html) {
-    if (ALLE || !String(this.page.outputPath).endsWith(".html")) return html;
-    return html.replace(/(<a\b[^>]*?\bhref=")(\/[^"#?]*)/g, (hel, foer, sti) => (PROEVE.includes(sti) ? hel : `${foer}https://dagenstallerken.dk${sti}`));
-  });
 
   return { dir: { input: "src", output: "_site" }, templateFormats: ["njk", "md"], markdownTemplateEngine: false };
 }

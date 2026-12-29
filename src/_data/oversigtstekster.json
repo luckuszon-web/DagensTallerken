@@ -1,0 +1,11 @@
+{
+  "alle": { "intro": "Søg på en ret, eller vælg det, du har i køleskabet.", "mere": "" },
+  "suppe": { "intro": "Klare supper, grønsagssupper og supper med godt fyld, så alle bliver mætte.", "metaTitle": "Suppe | Nemme opskrifter på mættende supper", "description": "Opskrifter på suppe til aftensmad: klar suppe, grønsagssuppe og supper med kylling, oksekød og pasta. Med godt fyld, så alle bliver mætte." },
+  "sovs-dips-og-dressinger": { "metaTitle": "Sovs, dips og dressinger | Dagens tallerken", "description": "Opskrifter på sovs, dips, dressinger og syltet tilbehør, der løfter hverdagsmaden." },
+  "dressing": { "metaTitle": "Dressing | Nemme opskrifter på dressing", "description": "Nemme opskrifter på dressing til salat, sandwich og grillmad." },
+  "aftensmad": {
+    "metaTitle": "Nem aftensmad | Lækre og overskuelige opskrifter",
+    "description": "Find inspiration til nem og velsmagende aftensmad. Letlavede familiefavoritter med råvarer du kender, perfekt til travle hverdage.",
+    "intro": "Nem og velsmagende hverdagsmad, der kan laves uden lange indkøbslister og uden stress i køkkenet."
+  }
+}

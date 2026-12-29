@@ -23,7 +23,7 @@
   <link rel="preload" href="/assets/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={{ build }}">
-  {%- if stier %}
+  {%- if stier and page.url %}
   <script type="application/ld+json">{{ stier | stiSchema(title, page.url, site.url) | json | safe }}</script>
   {%- endif %}
   {% block hoved %}{% endblock %}
@@ -79,7 +79,7 @@
       </nav>
     </div>
     <div class="ramme bund-jura">
-      <p>{% if site.cvr %}CVR {{ site.cvr }} · {% endif %}<a href="/velkommen/privatlivspolitik/">Privatlivspolitik</a></p>
+      <p>{% if site.cvr %}CVR {{ site.cvr }} · {% endif %}<a href="/contact-us/">Kontakt</a> · <a href="/velkommen/privatlivspolitik/">Privatlivspolitik</a></p>
       <p>Made by <a href="https://nexter.dk" rel="noopener">Nexter.dk</a></p>
     </div>
   </footer>

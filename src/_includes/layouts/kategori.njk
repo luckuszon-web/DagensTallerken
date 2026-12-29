@@ -2,39 +2,51 @@
 {% from "partials/kort.njk" import kort %}
 {% macro valg(gruppe, id, navn) %}<li><label><input type="checkbox" name="{{ gruppe }}" value="{{ id }}"><span>{{ navn }}</span><span class="antal" data-antal></span></label></li>{% endmacro %}
 {% block indhold %}
-{%- set retter = collections.opskrifter | typen("opskrift") | iKategori(kategori) %}
+{%- set retter = collections.opskrifter | typen("opskrift") %}
+{%- if o.slug != "alle" %}{% set retter = retter | iKategori(o.slug) %}{% endif %}
+{%- set valgbare = retter | filtervalg(filtre, o.under) %}
+{%- set store = retter.length > 11 %}
 <div class="ramme side-top">
   <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a>{% for s in stier %} <span aria-hidden="true">/</span> <a href="{{ s.url }}">{{ s.navn }}</a>{% endfor %}</nav>
   <h1>{{ title }}</h1>
-  <p class="intro">{{ intro }}</p>
+  {% if o.intro %}<p class="intro">{{ o.intro }}</p>{% endif %}
+  {% if o.under.length %}<ul class="genveje">{% for u in o.under %}<li><a href="{{ u.url }}">{{ u.navn }}</a></li>{% endfor %}</ul>{% endif %}
 </div>
-<div class="ramme oversigt" data-oversigt>
-  <form class="filtre" id="filtre" aria-label="Filtrér opskrifter">
+<div class="ramme oversigt{% if not store %} uden-filtre{% endif %}" data-oversigt>
+  <form class="filtre" id="filtre"{% if not store %} hidden{% endif %} aria-label="Filtrér opskrifter">
     <div class="filtre-top"><h2>Filtrér</h2><button class="ikonknap" type="button" data-luk-filtre aria-label="Luk filtre"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <div class="filtre-indhold">
       <label class="skjult" for="q">Søg i {{ title | lower }}</label>
       <input class="tekstfelt" id="q" name="q" type="search" autocomplete="off" placeholder="Søg i {{ title | lower }}">
-      <ul class="valg">{{ valg("tid", "30", "Klar på 30 minutter") }}</ul>
-      <fieldset><legend>Hvad har du?</legend><ul class="valg">{% for f in filtre.raavare %}{{ valg("raavare", f.id, f.navn) }}{% endfor %}</ul></fieldset>
-      <fieldset><legend>Hvilken slags ret?</legend><ul class="valg">{% for s in filtre.type %}{{ valg("type", s, katalog[s].navn) }}{% endfor %}</ul></fieldset>
-      <fieldset><legend>Hvad skal den kunne?</legend><ul class="valg">{% for f in filtre.behov %}{{ valg("behov", f.id, f.navn) }}{% endfor %}</ul></fieldset>
+      {% if o.slug == "alle" %}<label class="skjult" for="emne">Vælg emne</label>
+      <select class="tekstfelt" id="emne" name="emne"><option value="">Alle emner</option>{% for e in retter | brugteEmner %}<option value="{{ e.id }}">{{ e.navn }}</option>{% endfor %}</select>{% endif %}
+      {% if valgbare.tid %}<ul class="valg">{{ valg("tid", "30", "Klar på 30 minutter") }}</ul>{% endif %}
+      {% if valgbare.raavare.length %}<fieldset><legend>Hvad har du?</legend><ul class="valg">{% for f in valgbare.raavare %}{{ valg("raavare", f.id, f.navn) }}{% endfor %}</ul></fieldset>{% endif %}
+      {% if valgbare.type.length %}<fieldset><legend>Hvilken slags ret?</legend><ul class="valg">{% for u in valgbare.type %}{{ valg("type", u.slug, u.navn) }}{% endfor %}</ul></fieldset>{% endif %}
+      {% if valgbare.behov.length %}<fieldset><legend>Hvad skal den kunne?</legend><ul class="valg">{% for f in valgbare.behov %}{{ valg("behov", f.id, f.navn) }}{% endfor %}</ul></fieldset>{% endif %}
     </div>
     <div class="filtre-bund"><button class="knap" type="button" data-luk-filtre data-vis>Vis {{ retter.length }} retter</button></div>
   </form>
   <div class="resultater">
     <div class="linje">
       <p class="tal" role="status" data-tal>{{ retter.length }} retter</p>
-      <button class="knap-stille aabn-filtre" type="button" data-aabn-filtre aria-controls="filtre">Filtrér</button>
+      <button class="knap-stille aabn-filtre" type="button" data-aabn-filtre aria-controls="filtre"{% if not store %} hidden{% endif %}>Filtrér</button>
       <button class="knap-stille" type="button" data-nulstil hidden>Nulstil filtre</button>
     </div>
     <ul class="gitter gitter-3" data-liste>
       {%- for p in retter %}
-      <li data-f="{{ p | filtertegn(filtre) }}">{{ kort(p, 2, loop.index > 6) }}</li>
+      <li data-f="{{ p | filtertegn(filtre, o.under, o.slug == "alle") }}">{{ kort(p, 2, loop.index > 6) }}</li>
       {%- endfor %}
     </ul>
     <p class="tom" data-tom hidden>Ingen retter passer til alle dine valg. Fjern et filter, eller nulstil dem.</p>
     <p class="flere" hidden><button class="knap" type="button" data-flere>Vis flere retter</button></p>
   </div>
 </div>
+{% if o.mere %}
+<section class="ramme mere med-overskrift">
+  <h2>Om {{ title | lower }}</h2>
+  <div class="broedtekst">{{ o.mere | md | retLinks | safe }}</div>
+</section>
+{% endif %}
 {% endblock %}
 {% block scripts %}<script type="module" src="/assets/js/kategori.js?v={{ build }}"></script>{% endblock %}

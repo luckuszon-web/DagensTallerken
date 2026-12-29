@@ -59,7 +59,7 @@
         {%- endfor %}
       </ol>
       {%- endfor %}
-      {% if noter %}<div class="noter">{{ noter | md | safe }}</div>{% endif %}
+      {% if noter %}<div class="noter">{{ noter | md | retLinks | safe }}</div>{% endif %}
     </section>
   </div>
   {% endif %}

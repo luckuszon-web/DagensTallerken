@@ -10,32 +10,44 @@ const kald = async (sti, valg = {}) => {
 const konto = process.env.CLOUDFLARE_ACCOUNT_ID ?? (await kald("/accounts")).result[0].id, K = `/accounts/${konto}`;
 const TYPER = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", json: "application/json", svg: "image/svg+xml", webp: "image/webp", woff2: "font/woff2", xml: "application/xml", txt: "text/plain; charset=utf-8" };
 
-// Kun de store billeder, siderne bruger, lægges op. Miniaturerne bruges alle af søgningen.
-const filer = fs.readdirSync("_site", { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative("_site", path.join(f.parentPath, f.name)));
-const html = filer.filter((f) => f.endsWith(".html")).map((f) => fs.readFileSync("_site/" + f, "utf8")).join();
-const dagens = new Set(JSON.parse(fs.readFileSync("_site/soeg.json", "utf8")).retter.filter((r) => r[3]).map((r) => `assets/img/opskrifter/${r[0]}.webp`));
-const valgte = filer.filter((f) => !f.startsWith("assets/img/opskrifter/") || f.endsWith("-480.webp") || dagens.has(f) || html.includes("/" + f));
-const oversigt = {}, indhold = new Map();
-for (const f of valgte) { const b = fs.readFileSync("_site/" + f), id = createHash("sha256").update(b).digest("hex").slice(0, 32); oversigt["/" + f] = [id, TYPER[f.split(".").pop()] ?? "application/octet-stream"]; indhold.set(id, b); }
+// Filerne pakkes i bundter, så en udgivelse kun bruger få af de 1.000 daglige skrivninger, gratisplanen giver.
+const filer = fs.readdirSync("_site", { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative("_site", path.join(f.parentPath, f.name)).split(path.sep).join("/")).filter((f) => !/^_(headers|redirects)$/.test(f)).sort();
+const bundtAf = (f) => { const m = f.match(/^assets\/img\/opskrifter\/([^/]+?)(-480)?(\.webp|\/)/); return m ? "img" + createHash("md5").update(m[1]).digest("hex").slice(0, 2) : f.endsWith(".html") ? "html" + createHash("md5").update(f).digest("hex").slice(0, 1) : "faelles"; };
+const bundter = {}, oversigt = {}, indhold = new Map();
+for (const f of filer) (bundter[bundtAf(f)] ??= []).push(f);
+for (const navne of Object.values(bundter)) {
+  const dele = navne.map((f) => fs.readFileSync("_site/" + f)), alt = Buffer.concat(dele), id = createHash("sha256").update(alt).digest("hex").slice(0, 32); let fra = 0;
+  navne.forEach((f, i) => { oversigt["/" + f] = [id, fra, dele[i].length, f.split(".").pop()]; fra += dele[i].length; }); indhold.set(id, alt);
+}
+const regler = fs.readFileSync("_site/_redirects", "utf8").trim().split("\n").map((l) => l.split(" "));
 
 const rum = (await kald(`${K}/storage/kv/namespaces?per_page=100`)).result.find((n) => n.title === NAVN) ?? (await kald(`${K}/storage/kv/namespaces`, { method: "POST", body: JSON.stringify({ title: NAVN }) })).result;
 const har = new Set(); let cursor = "";
 do { const d = await kald(`${K}/storage/kv/namespaces/${rum.id}/keys?limit=1000${cursor && "&cursor=" + cursor}`); d.result.forEach((k) => har.add(k.name)); cursor = d.result_info?.cursor ?? ""; } while (cursor);
-const nye = [...indhold].filter(([id]) => !har.has(id)), bundter = [];
-for (let i = 0; i < nye.length; i += 100) bundter.push(nye.slice(i, i + 100));
-console.log(`${valgte.length} filer, ${nye.length} nye`);
-for (let i = 0; i < bundter.length; i += 3) await Promise.all(bundter.slice(i, i + 3).map((b) => kald(`${K}/storage/kv/namespaces/${rum.id}/bulk`, { method: "PUT", body: JSON.stringify(b.map(([key, v]) => ({ key, value: v.toString("base64"), base64: true }))) })));
+const nye = [...indhold].filter(([id]) => !har.has(id));
+console.log(`${filer.length} filer i ${indhold.size} bundter, ${nye.length} nye`);
+await Promise.all(Array.from({ length: 4 }, async () => { for (let n; (n = nye.splice(0, 8)).length; ) await kald(`${K}/storage/kv/namespaces/${rum.id}/bulk`, { method: "PUT", body: JSON.stringify(n.map(([key, v]) => ({ key, value: v.toString("base64"), base64: true }))) }); }));
 
-const kode = `const FILER = ${JSON.stringify(oversigt)};
+const kode = `const FILER = ${JSON.stringify(oversigt)}, TYPER = ${JSON.stringify(TYPER)}, REGLER = ${JSON.stringify(regler)};
+const FASTE = new Map(REGLER.filter((r) => !/[*:]/.test(r[0]))), MOENSTRE = REGLER.filter((r) => /[*:]/.test(r[0])).map(([fra, til]) => [new RegExp("^" + fra.replace(/:(\\w+)/g, "(?<$1>[^/]+)").replace("/*", "(?:/.*)?") + "$"), til]);
+const slaaOp = (sti) => FILER[sti.endsWith("/") ? sti + "index.html" : sti];
 export default { async fetch(req, env) {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 405 });
-  const url = new URL(req.url), sti = decodeURIComponent(url.pathname), f = FILER[sti.endsWith("/") ? sti + "index.html" : sti];
-  const h = { "x-robots-tag": "noindex, nofollow", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" };
-  if (!f) return FILER[sti + "/index.html"] ? Response.redirect(url.origin + sti + "/" + url.search, 301) : new Response("Siden findes ikke i previewet.", { status: 404, headers: { ...h, "content-type": "text/plain; charset=utf-8" } });
-  const etag = '"' + f[0] + '"', hoved = { ...h, etag, "content-type": f[1], "cache-control": f[1].startsWith("text/html") ? "no-cache" : "public, max-age=3600" };
-  if (req.headers.get("if-none-match")?.includes(f[0])) return new Response(null, { status: 304, headers: hoved });
-  return new Response(req.method === "HEAD" ? null : await env.FILER.get(f[0], { type: "stream", cacheTtl: 86400 }), { headers: hoved });
+  const url = new URL(req.url), sti = url.pathname, h = { "x-robots-tag": "noindex, nofollow", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" };
+  let f; try { f = slaaOp(decodeURIComponent(sti)); } catch { return new Response(null, { status: 400 }); }
+  if (!f) {
+    const s = sti.endsWith("/") || /\\.\\w+$/.test(sti) ? sti : sti + "/"; let til = FASTE.get(s) ?? (s !== sti && slaaOp(s) ? s + url.search : undefined);
+    if (!til) for (const [m, t] of MOENSTRE) { const g = s.match(m); if (g) { til = t.replace(/:(\\w+)/g, (_, n) => g.groups[n]); break; } }
+    if (til) return Response.redirect(url.origin + til, 301);
+  }
+  const status = f ? 200 : 404, [id, fra, l, type] = f ?? FILER["/404.html"], etag = '"' + id + fra + '"';
+  const hoved = { ...h, etag, "content-type": TYPER[type] ?? "application/octet-stream", "cache-control": type === "html" ? "no-cache" : "public, max-age=3600" };
+  if (f && req.headers.get("if-none-match")?.includes(etag)) return new Response(null, { status: 304, headers: hoved });
+  const b = req.method === "HEAD" ? null : await env.FILER.get(id, { type: "arrayBuffer", cacheTtl: 86400 });
+  return new Response(b && new Uint8Array(b, fra, l), { status, headers: hoved });
 } };`;
+fs.writeFileSync(".cache/preview-worker.mjs", kode);
+
 const form = new FormData();
 form.set("metadata", new Blob([JSON.stringify({ main_module: "index.js", compatibility_date: "2026-12-01", bindings: [{ type: "kv_namespace", name: "FILER", namespace_id: rum.id }] })], { type: "application/json" }));
 form.set("index.js", new Blob([kode], { type: "application/javascript+module" }), "index.js");

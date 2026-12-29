@@ -1,0 +1,9 @@
+{% extends "layouts/base.njk" %}
+{% block indhold %}
+<div class="ramme side-top">
+  <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a></nav>
+  <h1>{{ title }}</h1>
+  {% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
+</div>
+<div class="ramme side">{{ content | safe }}</div>
+{% endblock %}
