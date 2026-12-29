@@ -1,0 +1,819 @@
+{
+ "kilde": "DTU Fødevareinstituttet, Den Danske Fødevaredatabase Frida, https://frida.fooddata.dk. Protein (g) og energi (kcal) pr. 100 g.",
+ "valg": {
+  "kyllingebryst": 795,
+  "hel-kylling": 959,
+  "kyllingelaar": 886,
+  "hakket-kylling": 1740,
+  "hakket-oksekoed": 1739,
+  "hakket-svinekoed": 1612,
+  "kalv-og-flaesk": 1070,
+  "hakket-koed": 1739,
+  "oksekoed": 909,
+  "svinemoerbrad": 771,
+  "koteletter": 1003,
+  "svinekoed": 777,
+  "flaesk": 1201,
+  "hamburgerryg": 749,
+  "nakke": 949,
+  "flaeskesteg": 1117,
+  "lam": 71,
+  "and": 101,
+  "kalkun": 732,
+  "medister": 982,
+  "chorizo": 358,
+  "bacon": 1137,
+  "skinke": 693,
+  "spegepoelse": 358,
+  "toerret-skinke": 1918,
+  "laks": 1658,
+  "hvid-fisk": 72,
+  "rejer": 518,
+  "tun": 825,
+  "kikaerter": 1812,
+  "boenner": 1810,
+  "linser": 681,
+  "tofu": 272,
+  "spidskaal": 49,
+  "hvidkaal": 26,
+  "roedkaal": 44,
+  "groenkaal": 23,
+  "blomkaal": 14,
+  "squash": 56,
+  "aubergine": 69,
+  "peberfrugt": 38,
+  "guleroedder": 24,
+  "kartofler": 4,
+  "tomater": 52,
+  "spinat": 50,
+  "avocado": 616,
+  "aerter": 1821,
+  "groenne-boenner": 764,
+  "majs": 1164,
+  "asparges": 64,
+  "groentsager": 24,
+  "rodfrugter": 46,
+  "bladselleri": 13,
+  "aebler": 2,
+  "maelk": 33,
+  "floede": 468,
+  "creme-fraiche": 671,
+  "yoghurt": 1764,
+  "smoer": 1052,
+  "revet-ost": 1299,
+  "cheddar": 321,
+  "mozzarella": 97,
+  "feta": 73,
+  "parmesan": 309,
+  "floedeost": 1215,
+  "hytteost": 1678,
+  "pasta": 305,
+  "bulgur": 283,
+  "flaaede-tomater": 596,
+  "passata": 596,
+  "tomatpure": 1246,
+  "olie": 1467,
+  "sesamolie": 1412,
+  "ketchup": 1262,
+  "mayonnaise": 1964,
+  "pesto": 1958,
+  "honning": 1176,
+  "sukker": 77,
+  "mel": 1301,
+  "maizena": 409,
+  "rasp": 192,
+  "havregryn": 59,
+  "noedder": 35,
+  "peanutbutter": 1162,
+  "sesam": 370,
+  "oliven": 251,
+  "gele": 709,
+  "broed": 1521,
+  "burgerboller": 838,
+  "pitabroed": 1704,
+  "quinoa": 1724,
+  "skyr": 1693
+ },
+ "varer": {
+  "2": {
+   "navn": "Æble, uspec., råt",
+   "p": 0.3,
+   "kcal": 52
+  },
+  "4": {
+   "navn": "Kartoffel, uspec., rå",
+   "p": 2,
+   "kcal": 85
+  },
+  "13": {
+   "navn": "Bladselleri, rå",
+   "p": 0.7,
+   "kcal": 15
+  },
+  "14": {
+   "navn": "Blomkål, uspecificeret, rå",
+   "p": 2.4,
+   "kcal": 25
+  },
+  "17": {
+   "navn": "Broccoli, rå",
+   "p": 3.6,
+   "kcal": 31
+  },
+  "23": {
+   "navn": "Grønkål, rå",
+   "p": 4.7,
+   "kcal": 49
+  },
+  "24": {
+   "navn": "Gulerod, uspec., rå",
+   "p": 0.7,
+   "kcal": 37
+  },
+  "26": {
+   "navn": "Hvidkål, rå",
+   "p": 1.2,
+   "kcal": 29
+  },
+  "31": {
+   "navn": "Majskolbe, rå",
+   "p": 3.7,
+   "kcal": 131
+  },
+  "33": {
+   "navn": "Letmælk, konventionel (ikke-økologisk)",
+   "p": 3.4,
+   "kcal": 48
+  },
+  "35": {
+   "navn": "Mandel, rå",
+   "p": 25.6,
+   "kcal": 619
+  },
+  "38": {
+   "navn": "Peberfrugt, rød, rå",
+   "p": 0.9,
+   "kcal": 29
+  },
+  "44": {
+   "navn": "Rødkål, rå",
+   "p": 1.5,
+   "kcal": 27
+  },
+  "46": {
+   "navn": "Selleri, rod, rå",
+   "p": 1.8,
+   "kcal": 26
+  },
+  "49": {
+   "navn": "Spidskål, rå",
+   "p": 2.1,
+   "kcal": 18
+  },
+  "50": {
+   "navn": "Spinat, rå",
+   "p": 2.6,
+   "kcal": 20
+  },
+  "52": {
+   "navn": "Tomat, uspec., rå",
+   "p": 0.8,
+   "kcal": 20
+  },
+  "56": {
+   "navn": "Squash, rå",
+   "p": 1.3,
+   "kcal": 17
+  },
+  "59": {
+   "navn": "Havregryn, uspec.",
+   "p": 13.8,
+   "kcal": 373
+  },
+  "64": {
+   "navn": "Asparges, grønne, rå",
+   "p": 1.8,
+   "kcal": 22
+  },
+  "69": {
+   "navn": "Aubergine, rå",
+   "p": 0.9,
+   "kcal": 17
+  },
+  "71": {
+   "navn": "Lammekød, kølle, uspec., rå",
+   "p": 17.9,
+   "kcal": 180
+  },
+  "72": {
+   "navn": "Torsk, filet, rå",
+   "p": 17.5,
+   "kcal": 75
+  },
+  "73": {
+   "navn": "Feta, 40+",
+   "p": 17.4,
+   "kcal": 259
+  },
+  "77": {
+   "navn": "Sukker, stødt melis (sakkarose)",
+   "p": 0,
+   "kcal": 400
+  },
+  "97": {
+   "navn": "Mozzarella, 45+",
+   "p": 23.6,
+   "kcal": 320
+  },
+  "98": {
+   "navn": "Smelteost, 45+",
+   "p": 22,
+   "kcal": 307
+  },
+  "101": {
+   "navn": "And, kød og skind, rå",
+   "p": 11.5,
+   "kcal": 400
+  },
+  "132": {
+   "navn": "Kartoffelchips, grove",
+   "p": 6.1,
+   "kcal": 498
+  },
+  "146": {
+   "navn": "Creme fraiche 50 %",
+   "p": 1.9,
+   "kcal": 467
+  },
+  "150": {
+   "navn": "Jordnød, tørret",
+   "p": 29.8,
+   "kcal": 610
+  },
+  "156": {
+   "navn": "Ris, brune, rå",
+   "p": 9.5,
+   "kcal": 348
+  },
+  "192": {
+   "navn": "Rasp",
+   "p": 11.6,
+   "kcal": 353
+  },
+  "216": {
+   "navn": "Bacon, stegestykke, rå",
+   "p": 13,
+   "kcal": 430
+  },
+  "251": {
+   "navn": "Oliven, sorte, uden sten, i saltlage",
+   "p": 1,
+   "kcal": 171
+  },
+  "272": {
+   "navn": "Tofu, sojabønneost",
+   "p": 13.3,
+   "kcal": 126
+  },
+  "283": {
+   "navn": "Bulgur, parboiled, rå",
+   "p": 11.8,
+   "kcal": 266
+  },
+  "300": {
+   "navn": "Syrnet fløde 9 % (Fraiche 9%)",
+   "p": 6.7,
+   "kcal": 113
+  },
+  "305": {
+   "navn": "Pasta, rå",
+   "p": 13.5,
+   "kcal": 372
+  },
+  "309": {
+   "navn": "Parmesan, 32+",
+   "p": 32.9,
+   "kcal": 351
+  },
+  "321": {
+   "navn": "Cheddar, 50+",
+   "p": 25.7,
+   "kcal": 405
+  },
+  "358": {
+   "navn": "Spegepølse",
+   "p": 14.8,
+   "kcal": 455
+  },
+  "370": {
+   "navn": "Sesamfrø, hele",
+   "p": 23.1,
+   "kcal": 609
+  },
+  "377": {
+   "navn": "Makaroni, spaghetti, fuldkorns-, rå",
+   "p": 14.4,
+   "kcal": 357
+  },
+  "388": {
+   "navn": "Agurk, rå",
+   "p": 0.7,
+   "kcal": 11
+  },
+  "390": {
+   "navn": "Cashewnød, olieristet",
+   "p": 19.9,
+   "kcal": 630
+  },
+  "409": {
+   "navn": "Majsstivelse",
+   "p": 0.4,
+   "kcal": 355
+  },
+  "423": {
+   "navn": "Ananas, konserves",
+   "p": 0.4,
+   "kcal": 22
+  },
+  "468": {
+   "navn": "Fløde 13 % (UHT)",
+   "p": 2.7,
+   "kcal": 146
+  },
+  "518": {
+   "navn": "Reje, dybvands-, kogt, dybfrost",
+   "p": 15,
+   "kcal": 68
+  },
+  "548": {
+   "navn": "Torsk, filet, paneret, rå",
+   "p": 13.7,
+   "kcal": 113
+  },
+  "596": {
+   "navn": "Tomat, flået, konserves",
+   "p": 1.1,
+   "kcal": 18
+  },
+  "612": {
+   "navn": "Dressing, olie-eddike, kalorielet",
+   "p": 0.3,
+   "kcal": 51
+  },
+  "616": {
+   "navn": "Avocado, rå",
+   "p": 1.6,
+   "kcal": 157
+  },
+  "662": {
+   "navn": "Fløde 18 %",
+   "p": 2.6,
+   "kcal": 188
+  },
+  "671": {
+   "navn": "Creme fraiche 18 %",
+   "p": 2.8,
+   "kcal": 192
+  },
+  "681": {
+   "navn": "Linser, tørrede, rå",
+   "p": 26.2,
+   "kcal": 358
+  },
+  "693": {
+   "navn": "Skinke, kogt, skiveskåret",
+   "p": 17.9,
+   "kcal": 108
+  },
+  "709": {
+   "navn": "Ribsgele",
+   "p": 0.2,
+   "kcal": 237
+  },
+  "714": {
+   "navn": "Batat, sød kartoffel, rå",
+   "p": 1.3,
+   "kcal": 81
+  },
+  "716": {
+   "navn": "Løg, rå",
+   "p": 1.2,
+   "kcal": 31
+  },
+  "732": {
+   "navn": "Kalkun, kød, rå",
+   "p": 21.3,
+   "kcal": 105
+  },
+  "749": {
+   "navn": "Hamburgerryg, røget",
+   "p": 18.4,
+   "kcal": 116
+  },
+  "764": {
+   "navn": "Grønne bønner, rå",
+   "p": 1.9,
+   "kcal": 38
+  },
+  "771": {
+   "navn": "Grisekød, mørbrad, afpudset, rå",
+   "p": 21.2,
+   "kcal": 115
+  },
+  "777": {
+   "navn": "Grisekød, uspec., magert, råt",
+   "p": 21.8,
+   "kcal": 114
+  },
+  "795": {
+   "navn": "Kylling, kød, rå",
+   "p": 19.3,
+   "kcal": 128
+  },
+  "801": {
+   "navn": "Kartoffel, kogt",
+   "p": 1.7,
+   "kcal": 81
+  },
+  "805": {
+   "navn": "Oksekød, tykstegsfilet uden kappe, rå",
+   "p": 21.3,
+   "kcal": 123
+  },
+  "824": {
+   "navn": "Porre, rå",
+   "p": 2,
+   "kcal": 31
+  },
+  "825": {
+   "navn": "Tun i vand, konserves",
+   "p": 23.9,
+   "kcal": 107
+  },
+  "831": {
+   "navn": "Oksekød, mørbrad, afpudset, rå",
+   "p": 20.5,
+   "kcal": 138
+  },
+  "838": {
+   "navn": "Hvedebrød, bolle, fin, industrifremstillet",
+   "p": 9.5,
+   "kcal": 274
+  },
+  "882": {
+   "navn": "Kylling, ben, kød og skind, rå",
+   "p": 18.4,
+   "kcal": 152
+  },
+  "886": {
+   "navn": "Kylling, lår, kød og skind, rå",
+   "p": 18.7,
+   "kcal": 155
+  },
+  "907": {
+   "navn": "Kylling, bryst, kød og skind, rå",
+   "p": 21.5,
+   "kcal": 148
+  },
+  "909": {
+   "navn": "Oksekød, uspec., magert, råt",
+   "p": 20.4,
+   "kcal": 152
+  },
+  "945": {
+   "navn": "Grisekød, hakket, 5-10% fedt, råt",
+   "p": 19.3,
+   "kcal": 167
+  },
+  "949": {
+   "navn": "Grisekød, nakkefilet, helt afpudset (Nakkekotelet), rå",
+   "p": 17.4,
+   "kcal": 182
+  },
+  "959": {
+   "navn": "Kylling, kød og skind, rå",
+   "p": 18,
+   "kcal": 174
+  },
+  "961": {
+   "navn": "Champignon, rå",
+   "p": 2.3,
+   "kcal": 12
+  },
+  "970": {
+   "navn": "Bønnespirer, mung, rå",
+   "p": 3,
+   "kcal": 33
+  },
+  "982": {
+   "navn": "Medisterpølse, rå",
+   "p": 12.2,
+   "kcal": 225
+  },
+  "1003": {
+   "navn": "Grisekød, kam uden svær, ca. 3 mm spæk, rå",
+   "p": 19.2,
+   "kcal": 195
+  },
+  "1052": {
+   "navn": "Smør, saltet",
+   "p": 0.6,
+   "kcal": 738
+  },
+  "1067": {
+   "navn": "Oksekød, hakket, 15-20% fedt, rå",
+   "p": 17.8,
+   "kcal": 217
+  },
+  "1070": {
+   "navn": "Kalv- og svinekød, hakket kalv og flæsk, 15-20% fedt, råt",
+   "p": 17.6,
+   "kcal": 218
+  },
+  "1076": {
+   "navn": "Grisekød, hakket, 15-20% fedt, råt",
+   "p": 17.1,
+   "kcal": 224
+  },
+  "1088": {
+   "navn": "Tun i olie, konserves",
+   "p": 24.5,
+   "kcal": 192
+  },
+  "1117": {
+   "navn": "Grisekød, mellemkam med svær, rå",
+   "p": 18.3,
+   "kcal": 268
+  },
+  "1137": {
+   "navn": "Bacon i skiver, rå",
+   "p": 15.9,
+   "kcal": 260
+  },
+  "1156": {
+   "navn": "Dressing, olie-eddike",
+   "p": 0.6,
+   "kcal": 342
+  },
+  "1162": {
+   "navn": "Jordnøddesmør",
+   "p": 26.1,
+   "kcal": 652
+  },
+  "1164": {
+   "navn": "Majs, kerner, konserves",
+   "p": 3.1,
+   "kcal": 92
+  },
+  "1174": {
+   "navn": "Fløde 38 %, piskefløde",
+   "p": 2.1,
+   "kcal": 363
+  },
+  "1176": {
+   "navn": "Honning",
+   "p": 0.3,
+   "kcal": 302
+  },
+  "1181": {
+   "navn": "Creme fraiche 38 %",
+   "p": 2.1,
+   "kcal": 364
+  },
+  "1201": {
+   "navn": "Grisekød, stegestykke af bryst, uden svær, ca. 2 mm spæk, rå",
+   "p": 15.5,
+   "kcal": 303
+  },
+  "1215": {
+   "navn": "Flødeost, 60+",
+   "p": 10,
+   "kcal": 334
+  },
+  "1236": {
+   "navn": "Kylling, kød og skind, friturestegt",
+   "p": 28.3,
+   "kcal": 260
+  },
+  "1240": {
+   "navn": "Boghvedegryn, rå",
+   "p": 7.5,
+   "kcal": 353
+  },
+  "1246": {
+   "navn": "Tomatpure",
+   "p": 1.6,
+   "kcal": 43
+  },
+  "1252": {
+   "navn": "Ris, polerede, rå",
+   "p": 8.8,
+   "kcal": 360
+  },
+  "1262": {
+   "navn": "Tomatketchup",
+   "p": 2.5,
+   "kcal": 112
+  },
+  "1299": {
+   "navn": "Mozzarella, 30+",
+   "p": 28.3,
+   "kcal": 273
+  },
+  "1301": {
+   "navn": "Hvedemel",
+   "p": 10.6,
+   "kcal": 295
+  },
+  "1394": {
+   "navn": "Salat, Iceberg, dansk, rå",
+   "p": 0.9,
+   "kcal": 12
+  },
+  "1412": {
+   "navn": "Sesamolie",
+   "p": 0,
+   "kcal": 900
+  },
+  "1467": {
+   "navn": "Olivenolie",
+   "p": 0,
+   "kcal": 900
+  },
+  "1521": {
+   "navn": "Hvedebrød, fint, store, industrifremstillet",
+   "p": 9.2,
+   "kcal": 265
+  },
+  "1549": {
+   "navn": "Reje, sort tiger-, opdræt, kogt, dybfrost",
+   "p": 13.5,
+   "kcal": 58
+  },
+  "1552": {
+   "navn": "Laks, atlantisk, opdræt, koldrøget",
+   "p": 20.9,
+   "kcal": 164
+  },
+  "1597": {
+   "navn": "Yoghurt naturel, 1.5 % fedt",
+   "p": 4,
+   "kcal": 43
+  },
+  "1611": {
+   "navn": "Oksekød, hakket, 5-10% fedt, rå",
+   "p": 19.5,
+   "kcal": 163
+  },
+  "1612": {
+   "navn": "Grisekød, hakket, 10-15% fedt, råt",
+   "p": 18.9,
+   "kcal": 169
+  },
+  "1658": {
+   "navn": "Laks, atlantisk, opdræt, rå",
+   "p": 15.8,
+   "kcal": 228
+  },
+  "1662": {
+   "navn": "Æg, høne, burhøns, rå",
+   "p": 12,
+   "kcal": 134
+  },
+  "1670": {
+   "navn": "Rugbrød, mørkt, industrifremstillet",
+   "p": 5.7,
+   "kcal": 194
+  },
+  "1678": {
+   "navn": "Hytteost, 10+",
+   "p": 12.8,
+   "kcal": 81
+  },
+  "1693": {
+   "navn": "Skyr, 0.2 % fedt",
+   "p": 11,
+   "kcal": 61
+  },
+  "1704": {
+   "navn": "Hvedebrød, pitabrød, fint",
+   "p": 8.3,
+   "kcal": 251
+  },
+  "1724": {
+   "navn": "Quinoa, hvid, rå",
+   "p": 13.3,
+   "kcal": 308
+  },
+  "1739": {
+   "navn": "Oksekød, hakket, 8-12% fedt, rå",
+   "p": 20,
+   "kcal": 173
+  },
+  "1740": {
+   "navn": "Kyllingekød, hakket, 3-10% fedt, rå",
+   "p": 17,
+   "kcal": 137
+  },
+  "1764": {
+   "navn": "Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)",
+   "p": 4.9,
+   "kcal": 113
+  },
+  "1768": {
+   "navn": "Pizza topping (Revet ost, Mozzarella)",
+   "p": 19.3,
+   "kcal": 314
+  },
+  "1799": {
+   "navn": "Linser, røde, tørrede, rå",
+   "p": 26.1,
+   "kcal": 286
+  },
+  "1801": {
+   "navn": "Bønner, hvide, tørrede, rå",
+   "p": 21.3,
+   "kcal": 253
+  },
+  "1803": {
+   "navn": "Kikærter, tørrede, rå",
+   "p": 21.8,
+   "kcal": 286
+  },
+  "1806": {
+   "navn": "Edamamebønner (Sojabønner), pillede, frosne",
+   "p": 11.7,
+   "kcal": 129
+  },
+  "1807": {
+   "navn": "Linser, grønne, kogte, konserves",
+   "p": 6.6,
+   "kcal": 55
+  },
+  "1808": {
+   "navn": "Baked beans (hvide bønner i tomatsauce)",
+   "p": 4.4,
+   "kcal": 58
+  },
+  "1809": {
+   "navn": "Chilibønner (røde kidneybønner i chilisauce)",
+   "p": 5.3,
+   "kcal": 65
+  },
+  "1810": {
+   "navn": "Bønner, røde kidney, kogte, konserves",
+   "p": 7.2,
+   "kcal": 79
+  },
+  "1812": {
+   "navn": "Kikærter, lyse, kogte, konserves",
+   "p": 7.2,
+   "kcal": 98
+  },
+  "1814": {
+   "navn": "Bønner, sorte, kogte, konserves",
+   "p": 7.8,
+   "kcal": 75
+  },
+  "1815": {
+   "navn": "Hvide bønner, tørrede og kogt",
+   "p": 10.3,
+   "kcal": 122
+  },
+  "1821": {
+   "navn": "Ærter, grønne, dybfrost",
+   "p": 5.7,
+   "kcal": 73
+  },
+  "1842": {
+   "navn": "Halve kartofler, dybfrost",
+   "p": 2,
+   "kcal": 74
+  },
+  "1847": {
+   "navn": "Pommes frites, bølgeskårne, dybfrost",
+   "p": 2.3,
+   "kcal": 113
+  },
+  "1859": {
+   "navn": "Mango, rå",
+   "p": 0.2,
+   "kcal": 47
+  },
+  "1918": {
+   "navn": "Tørret skinke, Serrano",
+   "p": 31.1,
+   "kcal": 261
+  },
+  "1958": {
+   "navn": "Pesto, basilikum",
+   "p": 4,
+   "kcal": 398
+  },
+  "1964": {
+   "navn": "Mayonnaise",
+   "p": 0.8,
+   "kcal": 716
+  }
+ }
+}
