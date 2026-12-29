@@ -1,5 +1,11 @@
 import { norm } from "./data.js";
 
+// "Tilbage" går til den side, man kom fra. Kom man udefra, virker den som et link til kategorien ovenover.
+document.querySelector("[data-tilbage]")?.addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || history.length < 2 || !document.referrer.startsWith(`${location.origin}/`)) return;
+  e.preventDefault(); history.back();
+});
+
 const form = document.getElementById("filtre"), liste = document.querySelector("[data-liste]"), q = document.getElementById("q");
 const knapFlere = document.querySelector("[data-flere]"), nulstil = document.querySelector("[data-nulstil]"), aabn = document.querySelector("[data-aabn-filtre]");
 const PR_GANG = 24, GRUPPER = ["tid", "raavare", "type", "behov"], emne = document.getElementById("emne");
