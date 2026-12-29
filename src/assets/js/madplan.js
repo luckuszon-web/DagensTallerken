@@ -23,6 +23,7 @@ const saetForm = () => form.querySelectorAll("input").forEach((i) => {
 });
 
 function beregn(pladser) {
+  if (!data) { t.pladser = pladser; return; } // Retterne er ikke hentet endnu. Valget huskes, til de er.
   plan = lavPlan({ ...data, pladser, oensker: t.oensker, undgaa: vist, froe: Math.floor(Math.random() * 1e9), dato });
   t.pladser = plan.map((p) => p?.s ?? null);
   t.laast = t.laast.filter((s) => t.pladser.includes(s));
@@ -40,6 +41,7 @@ function visRet(ret, n) {
 }
 
 function visSeddel() {
+  if (!data) return [];
   const grupper = indkoeb(plan, { ...data, personer: t.personer });
   if (t.egne.length) grupper.push({ id: "egne", titel: "Egne varer", linjer: t.egne.map((navn) => ({ id: `egen:${navn}`, navn, maengde: "" })) });
   $("[data-lister]").replaceChildren(...grupper.map((g) => el("section", {}, el("h3", { textContent: g.titel }), el("ul", {}, ...g.linjer.map((l) => {
@@ -56,6 +58,7 @@ function visSeddel() {
 }
 
 function vis() {
+  if (!data) return;
   const retter = plan.filter(Boolean);
   $("[data-uge]").replaceChildren(...plan.flatMap((p, n) => (p ? [visRet(p, n)] : [])));
   $("[data-status]").textContent = aftenerTekst(retter.length);
