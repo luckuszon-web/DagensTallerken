@@ -15,11 +15,15 @@
         {%- if portioner %}<li>{{ portioner }} {{ portionsenhed }}</li>{% endif %}
         {%- if bedoemmelse %}<li>{{ bedoemmelse.snit | tal }} af 5 ({{ bedoemmelse.antal }} {{ "stemme" if bedoemmelse.antal == 1 else "stemmer" }})</li>{% endif %}
       </ul>
+      {% endif %}
       <div class="knapper vaerktoej">
+        {% if ingredienser %}<button class="knap" type="button" data-kog hidden>Begynd at lave mad</button>{% endif %}
+        <button class="knap-stille gem" type="button" data-gem="{{ page.fileSlug }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/></svg><span data-tekst>Gem</span></button>
+        {% if ingredienser %}
         <button class="knap-stille" type="button" data-print>Print</button>
         <button class="knap-stille" type="button" data-vaagen aria-pressed="false" hidden>Hold skærmen tændt</button>
+        {% endif %}
       </div>
-      {% endif %}
     </div>
     <img class="opskrift-billede" src="{{ billede.fil }}" srcset="{{ billede.fil | lille }} 480w, {{ billede.fil }} {{ billede.fil | bredde }}w" sizes="(max-width: 860px) 100vw, 520px" alt="{{ billede.alt }}" width="{{ billede.fil | bredde }}" height="{{ billede.fil | hoejde }}" fetchpriority="high">
   </header>
@@ -60,6 +64,12 @@
       </ol>
       {%- endfor %}
       {% if noter %}<div class="noter">{{ noter | md | retLinks | safe }}</div>{% endif %}
+      <div class="min-note" data-note hidden>
+        <label for="note">Din egen note</label>
+        <textarea class="tekstfelt" id="note" rows="2" maxlength="2000" placeholder="Fx brug mindre chili næste gang"></textarea>
+        <p class="note" role="status" data-note-status>Kun du kan se den. Den gemmes i din browser.</p>
+        <p class="note-print" data-note-print></p>
+      </div>
     </section>
   </div>
   {% endif %}
@@ -78,4 +88,13 @@
   <div class="gitter">{% for p in collections.opskrifter | lignende(page.fileSlug) %}{{ kort(p) }}{% endfor %}</div>
 </section>
 {% endblock %}
+{% block efter %}{% if ingredienser %}
+<dialog class="kog" aria-label="Lav {{ title }}">
+  <div class="kog-top"><p data-kog-tal></p><button class="ikonknap" type="button" data-kog-luk aria-label="Luk kogetilstand"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="kog-midt"><div class="kog-trin" aria-live="polite" data-kog-trin></div>
+    <details class="kog-ing"><summary>Ingredienser</summary><div class="ingredienser" data-kog-ing></div></details></div>
+  <div class="ure" data-ure hidden></div>
+  <div class="kog-bund"><button class="knap-stille" type="button" data-kog-forrige>Forrige</button><button class="knap" type="button" data-kog-naeste>Næste</button></div>
+</dialog>
+<p class="skjult" role="alert" data-ur-alarm></p>{% endif %}{% endblock %}
 {% block scripts %}<script type="module" src="/assets/js/opskrift.js?v={{ build }}"></script>{% endblock %}

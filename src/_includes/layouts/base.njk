@@ -40,6 +40,7 @@
           {%- endfor %}
         </ul>
       </nav>
+      <a class="ikonknap" href="/min-kogebog/" aria-label="Min kogebog"{% if page.url == "/min-kogebog/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/></svg></a>
       <button class="ikonknap" type="button" data-aabn-soeg aria-label="Søg">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       </button>
@@ -69,6 +70,15 @@
           {%- endif %}{% endfor %}
         </ul>
       </nav>
+      <nav aria-label="Værktøjer">
+        <h2>Værktøjer</h2>
+        <ul>
+          <li><a href="/toem-koeleskabet/">Tøm køleskabet</a></li>
+          <li><a href="/madplan/">Madplan</a></li>
+          <li><a href="/min-kogebog/">Min kogebog</a></li>
+          <li><a href="/basislager/">Basislager</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Følg med">
         <h2>Følg med</h2>
         <ul>
@@ -88,6 +98,7 @@
     <button class="ikonknap" type="button" data-luk-soeg aria-label="Luk søgning"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     {% set soegId = "soeg-top" %}{% include "partials/soeg.njk" %}
   </dialog>
+  {% block efter %}{% endblock %}
   <script type="module" src="/assets/js/main.js?v={{ build }}"></script>
   {% block scripts %}{% endblock %}
 </body>
