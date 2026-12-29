@@ -9,10 +9,9 @@
   "email": "mail@dagenstallerken.dk",
   "ogImage": "/assets/img/opskrifter/bagt-laks-med-floedeost.webp",
   "nav": [
-    { "label": "Aftensmad", "url": "/alle-opskrifter/aftensmad/" },
+    { "label": "Opskrifter", "url": "/alle-opskrifter/" },
     { "label": "Madplan", "url": "/madplan/" },
     { "label": "Tøm køleskabet", "url": "/toem-koeleskabet/" },
-    { "label": "Alle opskrifter", "url": "/alle-opskrifter/" },
     { "label": "Inspiration", "url": "/category/inspiration/" },
     { "label": "Om", "url": "/velkommen/" }
   ],
