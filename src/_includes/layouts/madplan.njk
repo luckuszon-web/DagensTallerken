@@ -1,0 +1,61 @@
+{% extends "layouts/base.njk" %}
+{% macro valg(gruppe, id, navn, valgt) %}<li><label><input type="checkbox" name="{{ gruppe }}" value="{{ id }}"{% if valgt %} checked{% endif %}><span>{{ navn }}</span></label></li>{% endmacro %}
+{% macro personer() %}<div class="portioner"><button type="button" data-faerre aria-label="Færre personer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14"/></svg></button><output aria-live="polite" data-personer>4 personer</output><button type="button" data-fler aria-label="Flere personer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>{% endmacro %}
+{% block indhold %}
+<div class="madplan" data-madplan>
+<div class="ramme side-top">
+  <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a></nav>
+  <h1>{{ title }}</h1>
+  <p class="intro">Tilbuddene vælger retterne. Byt dem, I ikke har lyst til, og gå i butikken med en færdig indkøbsseddel.</p>
+  {% if tilbud.eksempel %}<p class="eksempel">Tilbuddene her er eksempler. Butikker og priser er ikke rigtige endnu.</p>
+  {% else %}<p class="eksempel">Tilbuddene er hentet {{ tilbud.hentet | dansk }}. Tjek prisen i butikken.</p>{% endif %}
+</div>
+<noscript><p class="ramme eksempel">Madplanen kræver JavaScript. Du kan i stedet se al <a href="/alle-opskrifter/aftensmad/">aftensmad</a>.</p></noscript>
+<div class="ramme oversigt" data-app hidden>
+  <form class="filtre" id="filtre" aria-label="Tilpas madplanen">
+    <div class="filtre-top"><h2>Tilpas</h2><button class="ikonknap" type="button" data-luk-filtre aria-label="Luk"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <div class="filtre-indhold">
+      <fieldset><legend>Hvor mange aftener?</legend><div class="aftener">{% for n in [3, 5, 7] %}<label><input type="radio" name="aftener" value="{{ n }}"{% if n == 5 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+      <fieldset data-butikker><legend>Hvor handler I?</legend><ul class="valg"></ul></fieldset>
+      <fieldset><legend>Hvad skal maden kunne?</legend><ul class="valg">{{ valg("tid", "30", "Klar på 30 minutter") }}{% for f in filtre.behov %}{% if f.id != "rester" %}{{ valg("behov", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
+      <fieldset><legend>Hvad har I lyst til?</legend><ul class="valg">{% for f in filtre.raavare %}{% if loop.index < 6 %}{{ valg("raavare", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
+      <fieldset><legend>Hvilken slags ret?</legend><ul class="valg">{% for t in ["vegetarisk", "gryderetter", "pasta-og-nudler", "ovnret", "one-pot", "asiatisk", "tex-mex", "maaltidssalat", "klassisk", "sundere-mad"] %}{{ valg("type", t, katalog[t].navn) }}{% endfor %}</ul></fieldset>
+    </div>
+    <div class="filtre-bund"><button class="knap" type="button" data-luk-filtre>Vis madplanen</button></div>
+  </form>
+  <div class="resultater">
+    <div class="linje">
+      <p class="tal" role="status" data-status></p>
+      <button class="knap-stille aabn-filtre" type="button" data-aabn-filtre aria-controls="filtre">Tilpas</button>
+      <button class="knap" type="button" data-ny>Lav en ny</button>
+    </div>
+    <p class="tom" data-tom hidden></p>
+    <ol class="ugeplan" data-uge></ol>
+    <p class="deles" data-deles hidden></p>
+    <section class="ugens-tilbud" data-tilbudsdel><h2>Ugens tilbud</h2><p>Tryk på det, du gerne vil bruge, så kommer det med i planen.</p><ul class="tilbud" data-tilbud></ul></section>
+  </div>
+</div>
+<section class="ramme seddel" data-seddel hidden>
+  <div class="seddel-indre">
+    <div class="seddel-top"><h2>Indkøbsseddel</h2>{{ personer() }}
+      <div class="knapper"><button class="knap" type="button" data-del>Del madplanen</button><button class="knap-stille" type="button" data-kopier>Kopiér sedlen</button><button class="knap-stille" type="button" data-print>Print</button></div>
+    </div>
+    <p class="skjult" role="status" data-besked></p>
+    <div class="seddel-lister" data-lister></div>
+    <form class="egen" data-egen><label class="skjult" for="egen">Tilføj en vare</label><input class="tekstfelt" id="egen" autocomplete="off" maxlength="60" placeholder="Tilføj en vare"><button class="knap-stille" type="submit">Tilføj</button></form>
+    <div class="knapper vaerktoej"><button class="knap-stille" type="button" data-forfra>Begynd forfra</button></div>
+  </div>
+</section>
+<section class="ramme mere med-overskrift om-madplan">
+  <h2>Sådan bliver planen lagt</h2>
+  <div class="broedtekst">
+    <p>Først finder siden de opskrifter, der bruger varer på tilbud i de butikker, du har valgt. Kød og fisk vejer tungest, fordi det er der, der er flest penge at hente. Grøntsager og mejerivarer på tilbud trækker også op.</p>
+    <p>Derefter kigger den på hele ugen. Har du købt kylling eller spidskål til én aften, vælger den gerne en ret mere, der bruger resten. Der kommer højst to retter med samme slags kød, medmindre du selv beder om det.</p>
+    <p>Indkøbssedlen lægger samme vare sammen på tværs af retterne. Det, de fleste har i skabet, står for sig selv, så du lige kan tjekke efter. Listen bygger på mit <a href="/basislager/">basislager</a>.</p>
+    <p>Dine valg gemmes kun i din egen browser. Du skal ikke oprette dig.</p>
+  </div>
+</section>
+</div>
+<script type="application/json" id="tilbudsdata">{{ tilbud | json | safe }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/madplan.js?v={{ build }}"></script>{% endblock %}

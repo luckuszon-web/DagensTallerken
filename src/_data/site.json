@@ -10,6 +10,7 @@
   "ogImage": "/assets/img/opskrifter/bagt-laks-med-floedeost.webp",
   "nav": [
     { "label": "Aftensmad", "url": "/alle-opskrifter/aftensmad/" },
+    { "label": "Madplan", "url": "/madplan/" },
     { "label": "Alle opskrifter", "url": "/alle-opskrifter/" },
     { "label": "Inspiration", "url": "/category/inspiration/" },
     { "label": "Basislager", "url": "/basislager/" },

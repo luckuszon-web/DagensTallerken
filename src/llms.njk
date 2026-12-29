@@ -11,6 +11,7 @@ Dansk opskriftsside med {{ (collections.opskrifter | typen("opskrift")).length }
 ## Oversigter
 {% for o in oversigter %}{% if not o.stier[1] %}- [{{ o.titel }}]({{ o.url | absoluteUrl(site.url) }})
 {% endif %}{% endfor %}- [Inspiration]({{ "/category/inspiration/" | absoluteUrl(site.url) }})
+- [Madplan efter ugens tilbud]({{ "/madplan/" | absoluteUrl(site.url) }})
 - [Basislager]({{ "/basislager/" | absoluteUrl(site.url) }})
 
 ## Om
