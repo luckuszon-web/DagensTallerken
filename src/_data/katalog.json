@@ -1,6 +1,7 @@
 {
   "aftensmad": {"navn": "Aftensmad", "url": "/alle-opskrifter/aftensmad/"},
   "30-minutter": {"navn": "Klar på 30 minutter", "url": "/alle-opskrifter/aftensmad/mad-paa-30-minutter/", "under": "aftensmad"},
+  "proteinrig": { "navn": "Proteinrig aftensmad", "url": "/alle-opskrifter/aftensmad/proteinrig-aftensmad/", "under": "aftensmad" },
   "asiatisk": {"navn": "Asiatisk", "url": "/alle-opskrifter/aftensmad/asiatisk/", "under": "aftensmad"},
   "burger": {"navn": "Burger og sandwich", "url": "/alle-opskrifter/aftensmad/burger-og-sandwich/", "under": "aftensmad"},
   "farsbroed": {"navn": "Farsbrød", "url": "/category/opskrift/aftensmad/farsbroed/", "under": "aftensmad"},

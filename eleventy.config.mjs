@@ -27,7 +27,9 @@ export default function (cfg) {
   cfg.addFilter("bredde", (fil) => billeder[fil]?.[0] ?? 610);
   cfg.addFilter("hoejde", (fil) => billeder[fil]?.[1] ?? 610);
   cfg.addFilter("kort", (s, n = 155) => (s = (s ?? "").trim()).length <= n ? s : s.slice(0, n).replace(/[\s,.;:]+\S*$/, "") + "…");
-  cfg.addFilter("iKategori", (liste, slug) => liste.filter((p) => p.data.kategorier?.includes(slug)));
+  // En kategori med samme id som et filter med fast liste (proteinrig) får retterne derfra.
+  const faste = Object.fromEntries(JSON.parse(fs.readFileSync("src/_data/filtre.json", "utf8")).behov.filter((x) => x.retter).map((x) => [x.id, x.retter]));
+  cfg.addFilter("iKategori", (liste, slug) => liste.filter((p) => faste[slug] ? faste[slug].includes(p.fileSlug) : p.data.kategorier?.includes(slug)));
   cfg.addFilter("medSlug", (liste, slugs) => slugs.map((s) => liste.find((p) => p.fileSlug === s)).filter(Boolean));
   cfg.addFilter("medEmner", (liste, emner) => liste.filter((p) => p.data.emner?.some((e) => emner.includes(e))));
 
