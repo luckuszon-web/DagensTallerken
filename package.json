@@ -7,6 +7,7 @@
     "build": "eleventy",
     "check": "node scripts/check.mjs",
     "test": "eleventy && node scripts/check.mjs",
+    "preview": "npm test && node scripts/preview.mjs",
     "import": "node scripts/importer.mjs"
   },
   "devDependencies": {

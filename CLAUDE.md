@@ -4,6 +4,7 @@ Opskriftsside i Eleventy. Afløser WordPress-siden dagenstallerken.dk (605 opsla
 
 ## Kommandoer
 - `npm start`: lokal visning. `npm test`: byg og tjek. `ALLE=1 npx eleventy`: byg alle 605 opskrifter.
+- `npm run preview`: byg, tjek og læg previewet på https://dagenstallerken-preview.nexter.workers.dev.
 - `npm run import`: hent alt fra WordPress igen (`-- --frisk` for nye data). Overskriver `src/opskrifter/`, så ret ikke i filerne før lanceringen.
 
 ## Opbygning
