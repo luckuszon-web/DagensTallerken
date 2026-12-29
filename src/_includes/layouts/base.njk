@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set fullTitle = metaTitle or (title + " | " + site.name) %}
+  {%- set beskrivelse = description or (resume | kort) or (title + ". Nem opskrift fra " + site.name + ".") %}
+  {%- set canonical = page.url | absoluteUrl(site.url) %}
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ beskrivelse }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="{{ 'noindex, nofollow' if env.preview or noindex else 'index, follow, max-image-preview:large' }}">
+  <meta property="og:type" content="{{ 'article' if type else 'website' }}">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ beskrivelse }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ (billede.fil if billede else site.ogImage) | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf5ec">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ build }}">
+  {%- if stier %}
+  <script type="application/ld+json">{{ stier | stiSchema(title, page.url, site.url) | json | safe }}</script>
+  {%- endif %}
+  {% block hoved %}{% endblock %}
+</head>
+<body>
+  <a class="spring" href="#indhold">Spring til indhold</a>
+  <header class="top">
+    <div class="ramme top-indre">
+      <a class="logo" href="/"><img src="/assets/img/logo.svg?v={{ build }}" alt="Dagens tallerken, til forsiden" width="302" height="60"></a>
+      <nav class="menu" id="menu" aria-label="Hovedmenu">
+        <ul>
+          {%- for punkt in site.nav %}
+          <li><a href="{{ punkt.url }}"{% if page.url == punkt.url %} aria-current="page"{% endif %}>{{ punkt.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <button class="ikonknap" type="button" data-aabn-soeg aria-label="Søg">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      </button>
+      <button class="ikonknap menuknap" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åbn menu">
+        <svg class="streger" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+        <svg class="kryds" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="indhold">
+    {% block indhold %}{{ content | safe }}{% endblock %}
+  </main>
+
+  <footer class="bund">
+    <div class="ramme bund-indre">
+      <div class="bund-om">
+        <img src="/assets/img/logo.svg?v={{ build }}" alt="" width="222" height="44" loading="lazy">
+        <p>{{ site.tagline }}.</p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <nav aria-label="Kategorier">
+        <h2>Opskrifter</h2>
+        <ul class="spalter">
+          {%- for slug, k in katalog %}{% if not k.under %}
+          <li><a href="{{ k.url }}">{{ k.navn }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </nav>
+      <nav aria-label="Følg med">
+        <h2>Følg med</h2>
+        <ul>
+          {%- for s in site.social %}
+          <li><a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+    <div class="ramme bund-jura">
+      <p>{% if site.cvr %}CVR {{ site.cvr }} · {% endif %}<a href="/velkommen/privatlivspolitik/">Privatlivspolitik</a></p>
+      <p>Made by <a href="https://nexter.dk" rel="noopener">Nexter.dk</a></p>
+    </div>
+  </footer>
+
+  <dialog class="soegeboks" aria-label="Søg i opskrifterne">
+    <button class="ikonknap" type="button" data-luk-soeg aria-label="Luk søgning"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    {% set soegId = "soeg-top" %}{% include "partials/soeg.njk" %}
+  </dialog>
+  <script type="module" src="/assets/js/main.js?v={{ build }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

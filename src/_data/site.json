@@ -1,0 +1,23 @@
+{
+  "name": "Dagens tallerken",
+  "tagline": "Herlig hverdagsmad for hele familien",
+  "description": "Nemme opskrifter på hverdagsmad til hele familien. Find aftensmad ud fra det, du har i køleskabet, eller den tid, du har.",
+  "url": "https://dagenstallerken.dk",
+  "lang": "da",
+  "locale": "da_DK",
+  "cvr": "",
+  "email": "mail@dagenstallerken.dk",
+  "ogImage": "/assets/img/opskrifter/bagt-laks-med-floedeost.webp",
+  "nav": [
+    { "label": "Aftensmad", "url": "/alle-opskrifter/aftensmad/" },
+    { "label": "Alle opskrifter", "url": "/alle-opskrifter/" },
+    { "label": "Inspiration", "url": "/category/inspiration/" },
+    { "label": "Basislager", "url": "/basislager/" },
+    { "label": "Om", "url": "/velkommen/" }
+  ],
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/DagensTallerken/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/dagenstallerken/" },
+    { "label": "Pinterest", "url": "https://dk.pinterest.com/dagenstallerken/dagens-tallerken/" }
+  ]
+}

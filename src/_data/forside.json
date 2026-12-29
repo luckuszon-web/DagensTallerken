@@ -1,0 +1,22 @@
+{
+  "genveje": [
+    { "navn": "Kylling", "url": "/alle-opskrifter/aftensmad/?raavare=kylling" },
+    { "navn": "Hakket kød", "url": "/alle-opskrifter/aftensmad/?raavare=hakket-koed" },
+    { "navn": "Fisk", "url": "/alle-opskrifter/aftensmad/?raavare=fisk" },
+    { "navn": "Pasta", "url": "/alle-opskrifter/aftensmad/?raavare=pasta" },
+    { "navn": "Vegetarisk", "url": "/alle-opskrifter/aftensmad/?type=vegetarisk" },
+    { "navn": "Klar på 30 minutter", "url": "/alle-opskrifter/aftensmad/?tid=30" }
+  ],
+  "tallerkener": [
+    { "kategori": "aftensmad", "billede": "spidskaalsgryde-med-kylling" },
+    { "kategori": "frokost", "billede": "graesk-squashtaerte" },
+    { "kategori": "suppe", "billede": "rodbedesuppe" },
+    { "kategori": "tilbehoer", "billede": "marineret-kartoffelsalat-med-dild" },
+    { "kategori": "morgenmad-og-broed", "billede": "chiagroed-med-skyr-og-hytteost-nem-koeleskabsgroed" },
+    { "kategori": "sovs-dips-og-dressinger", "billede": "tartarsauce" },
+    { "kategori": "forret", "billede": "arancini-i-airfryer" },
+    { "kategori": "laekkerier", "billede": "squashkage-med-ostecreme" }
+  ],
+  "gaester": ["vietnamesisk-flaeskesteg", "italiensk-flaeskesteg", "roastbeef", "hamburgerryg-med-aspargessovs"],
+  "guides": ["sund-aftensmad", "hvad-kan-jeg-lave-med-hakket-oksekoed", "hvad-kan-jeg-lave-med-kyllingebryst"]
+}

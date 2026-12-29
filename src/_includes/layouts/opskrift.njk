@@ -1,0 +1,81 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/kort.njk" import kort %}
+{% block hoved %}{% if fremgangsmaade %}<script type="application/ld+json">{{ page.fileSlug | opskriftSchema(collections.opskrifter, site) | json | safe }}</script>{% endif %}{% endblock %}
+{% block indhold %}
+{%- set hovedkat = kategorier | hovedkategori(katalog) %}
+<article class="opskrift">
+  <header class="ramme opskrift-top">
+    <div class="opskrift-intro">
+      <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a> <span aria-hidden="true">/</span> <a href="/alle-opskrifter/">Opskrifter</a>{% if hovedkat %} <span aria-hidden="true">/</span> <a href="{{ hovedkat.url }}">{{ hovedkat.navn }}</a>{% endif %}</nav>
+      <h1>{{ title }}</h1>
+      {% if resume %}<p class="intro">{{ resume }}</p>{% endif %}
+      {% if ingredienser %}
+      <ul class="fakta">
+        {%- if "30-minutter" in kategorier %}<li>Klar på 30 minutter</li>{% endif %}
+        {%- if portioner %}<li>{{ portioner }} {{ portionsenhed }}</li>{% endif %}
+        {%- if bedoemmelse %}<li>{{ bedoemmelse.snit | tal }} af 5 ({{ bedoemmelse.antal }} {{ "stemme" if bedoemmelse.antal == 1 else "stemmer" }})</li>{% endif %}
+      </ul>
+      <div class="knapper vaerktoej">
+        <button class="knap-stille" type="button" data-print>Print</button>
+        <button class="knap-stille" type="button" data-vaagen aria-pressed="false" hidden>Hold skærmen tændt</button>
+      </div>
+      {% endif %}
+    </div>
+    <img class="opskrift-billede" src="{{ billede.fil }}" srcset="{{ billede.fil | lille }} 480w, {{ billede.fil }} {{ billede.fil | bredde }}w" sizes="(max-width: 860px) 100vw, 520px" alt="{{ billede.alt }}" width="{{ billede.fil | bredde }}" height="{{ billede.fil | hoejde }}" fetchpriority="high">
+  </header>
+
+  {% if ingredienser %}
+  <div class="ramme opskrift-krop">
+    <section class="ingredienser" aria-labelledby="ingredienser" data-portioner="{{ portioner }}">
+      <div class="ingredienser-top">
+        <h2 id="ingredienser">Ingredienser</h2>
+        {% if portioner %}
+        <div class="portioner" hidden>
+          <button type="button" data-faerre aria-label="Færre portioner"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output data-antal-portioner aria-live="polite">{{ portioner }} {{ portionsenhed }}</output>
+          <button type="button" data-fler aria-label="Flere portioner"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        {% endif %}
+      </div>
+      {%- set basis = false %}
+      {%- for g in ingredienser %}
+      {% if g.gruppe %}<h3>{{ g.gruppe }}</h3>{% endif %}
+      <ul>
+        {%- for i in g.punkter %}{% if i.basislager %}{% set basis = true %}{% endif %}
+        <li><label><input type="checkbox"><span>{% if i.maengde %}<b><span data-maengde="{{ i.maengde }}">{{ i.maengde }}</span>{% if i.enhed %} {{ i.enhed }}{% endif %}</b> {% endif %}{{ i.navn }}{% if i.basislager %}*{% endif %}{% if i.note %} <span class="note">({{ i.note }})</span>{% endif %}</span></label></li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+      {% if basis %}<p class="note">* Fra <a href="/basislager/">basislageret</a>, som du ofte har hjemme.</p>{% endif %}
+    </section>
+
+    <section class="fremgang" aria-labelledby="fremgang">
+      <h2 id="fremgang">Sådan gør du</h2>
+      {%- for g in fremgangsmaade %}
+      {% if g.gruppe %}<h3>{{ g.gruppe }}</h3>{% endif %}
+      <ol>
+        {%- for t in g.trin %}
+        <li>{{ t }}</li>
+        {%- endfor %}
+      </ol>
+      {%- endfor %}
+      {% if noter %}<div class="noter">{{ noter | md | safe }}</div>{% endif %}
+    </section>
+  </div>
+  {% endif %}
+
+  <section class="ramme mere{% if ingredienser %} med-overskrift{% endif %}">
+    {% if ingredienser %}<h2>Gode råd til opskriften</h2>{% endif %}
+    <div class="broedtekst">
+      {{ content | henvisninger(collections.opskrifter) | safe }}
+      <p class="opdateret">Opdateret {{ opdateret | dansk }}</p>
+    </div>
+  </section>
+</article>
+
+<section class="ramme afsnit">
+  <h2>Lignende opskrifter</h2>
+  <div class="gitter">{% for p in collections.opskrifter | lignende(page.fileSlug) %}{{ kort(p) }}{% endfor %}</div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/opskrift.js?v={{ build }}"></script>{% endblock %}

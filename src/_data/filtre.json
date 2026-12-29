@@ -1,0 +1,24 @@
+{
+  "type": ["gryderetter", "pasta-og-nudler", "ovnret", "one-pot", "frikadeller", "farsbroed", "burger", "asiatisk", "tex-mex", "maaltidssalat", "vegetarisk", "klassisk", "sundere-mad", "grill"],
+  "raavare": [
+    { "id": "kylling", "navn": "Kylling", "emner": ["kylling", "hakket-kylling", "kyllingelaar"] },
+    { "id": "oksekoed", "navn": "Oksekød", "emner": ["oksekoed", "hakket-oksekoed"] },
+    { "id": "svinekoed", "navn": "Svinekød", "emner": ["svinekoed", "hakket-svinekoed", "svinemoerbrad", "moerbrad", "svinekotelet", "flaesk", "flaeskesteg", "skinke", "bacon", "hakket-kalv-og-flaesk"] },
+    { "id": "hakket-koed", "navn": "Hakket kød", "emner": ["hakket-oksekoed", "hakket-svinekoed", "hakket-kylling", "hakket-kalv-og-flaesk", "hakket-koed"] },
+    { "id": "fisk", "navn": "Fisk og rejer", "emner": ["fisk", "rejer"] },
+    { "id": "kartofler", "navn": "Kartofler", "emner": ["kartofler"] },
+    { "id": "pasta", "navn": "Pasta", "emner": ["pasta", "gnocchi"] },
+    { "id": "ris", "navn": "Ris", "emner": ["ris"] },
+    { "id": "squash", "navn": "Squash", "emner": ["squash"] },
+    { "id": "spidskaal", "navn": "Spidskål", "emner": ["spidskaal"] },
+    { "id": "guleroedder", "navn": "Gulerødder", "emner": ["guleroedder"] },
+    { "id": "peberfrugt", "navn": "Peberfrugt", "emner": ["peberfrugt"] }
+  ],
+  "behov": [
+    { "id": "boern", "navn": "Børnevenligt", "emner": ["boern"] },
+    { "id": "billigt", "navn": "Billigt", "emner": ["billigt"] },
+    { "id": "gaester", "navn": "Til gæster", "emner": ["gaester"] },
+    { "id": "rester", "navn": "Brug rester", "emner": ["rester"] },
+    { "id": "lowcarb", "navn": "Low carb", "emner": ["lowcarb"] }
+  ]
+}

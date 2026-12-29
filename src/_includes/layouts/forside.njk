@@ -1,0 +1,70 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/kort.njk" import kort %}
+{% block hoved %}<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "name": site.name, "url": site.url + "/", "inLanguage": "da-DK", "publisher": { "@type": "Organization", "name": site.name, "url": site.url + "/", "sameAs": [site.social[0].url, site.social[1].url, site.social[2].url] } } | json | safe }}</script>{% endblock %}
+{% block indhold %}
+{%- set opskrifter = collections.opskrifter | typen("opskrift") %}
+{%- set dagens = opskrifter | dagens %}
+<section class="ramme velkomst">
+  <div class="velkomst-tekst">
+    <h1>Hvad skal vi have til aftensmad?</h1>
+    {% set soegId = "soeg-forside" %}{% include "partials/soeg.njk" %}
+    <ul class="genveje" aria-label="Genveje">
+      {%- for g in forside.genveje %}
+      <li><a href="{{ g.url }}">{{ g.navn }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="dagens" data-dagens="{{ dagens.fileSlug }}">
+    <a class="tallerken" href="/{{ dagens.fileSlug }}/" tabindex="-1" aria-hidden="true"><img src="{{ dagens.data.billede.fil }}" alt="" width="610" height="610" fetchpriority="high"></a>
+    <div class="dagens-tekst" aria-live="polite">
+      <p data-forslag>Mit forslag i dag</p>
+      <h2><a href="/{{ dagens.fileSlug }}/">{{ dagens.data.title }}</a></h2>
+      <div class="knapper">
+        <a class="knap" href="/{{ dagens.fileSlug }}/" data-dagens-knap>Se opskriften</a>
+        <button class="knap-stille" type="button" data-ny hidden>Foreslå en anden</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ramme afsnit">
+  <div class="afsnit-top"><h2>Nyeste opskrifter</h2><a href="/alle-opskrifter/">Se alle opskrifter</a></div>
+  <div class="gitter">{% for p in opskrifter.slice(0, 4) %}{{ kort(p) }}{% endfor %}</div>
+</section>
+
+<section class="ramme afsnit">
+  <h2>Gå på opdagelse</h2>
+  <ul class="tallerkener">
+    {%- for t in forside.tallerkener %}{% set k = katalog[t.kategori] %}
+    <li><a href="{{ k.url }}"><img src="/assets/img/opskrifter/{{ t.billede }}-480.webp" alt="" width="480" height="480" loading="lazy"><span>{{ k.navn }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="ramme afsnit">
+  <div class="afsnit-top"><h2>Klar på 30 minutter</h2><a href="/alle-opskrifter/aftensmad/?tid=30">Se flere hurtige retter</a></div>
+  <div class="gitter">{% for p in (opskrifter.slice(4) | iKategori("30-minutter")).slice(0, 4) %}{{ kort(p) }}{% endfor %}</div>
+</section>
+
+<section class="ramme afsnit">
+  <div class="afsnit-top"><h2>Stege til gæster</h2><a href="/alle-opskrifter/aftensmad/?behov=gaester">Se flere retter til gæster</a></div>
+  <div class="gitter">{% for p in opskrifter | medSlug(forside.gaester) %}{{ kort(p) }}{% endfor %}</div>
+</section>
+
+<section class="ramme afsnit om">
+  <div>
+    <h2>Mad fra en travl hverdag</h2>
+    <p>Madlavning er min store hobby. De opskrifter og billeder, du ser her, er det, jeg serverer herhjemme for familien. Jeg har fuldtidsjob, så jeg går mest op i hverdagsmad, der kan laves både hurtigt og billigt.</p>
+    <p><a href="/velkommen/">Læs mere om Dagens tallerken</a></p>
+  </div>
+  <div>
+    <h2>Mangler du idéer?</h2>
+    <ul class="guides">
+      {%- for p in collections.opskrifter | medSlug(forside.guides) %}
+      <li><a href="/{{ p.fileSlug }}/"><img src="{{ p.data.billede.fil | lille }}" alt="" width="96" height="96" loading="lazy"><span>{{ p.data.title }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/forside.js?v={{ build }}"></script>{% endblock %}

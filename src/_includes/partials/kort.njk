@@ -1,0 +1,7 @@
+{% macro kort(p, niveau = 3, doven = true) -%}
+<a class="kort" href="/{{ p.fileSlug }}/">
+  <img src="{{ p.data.billede.fil | lille }}" alt="{{ p.data.billede.alt }}" width="480" height="480"{% if doven %} loading="lazy"{% endif %}>
+  <h{{ niveau }} class="kort-titel">{{ p.data.title }}</h{{ niveau }}>
+  {%- if "30-minutter" in p.data.kategorier %}<p class="kort-tid">30 minutter</p>{% endif %}
+</a>
+{%- endmacro %}
