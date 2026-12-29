@@ -2,6 +2,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import fs from "node:fs";
 import viderestillinger from "./src/_data/viderestillinger.js";
+import { afdelinger, genkend, varer } from "./scripts/varer.mjs";
 import { dagensNummer } from "./src/assets/js/dagens.js";
 
 const billeder = JSON.parse(fs.readFileSync("src/_data/billeder.json", "utf8"));
@@ -91,6 +92,22 @@ export default function (cfg) {
     const m = new Set(mulige(alle));
     return { retter: alle.map((p) => [p.fileSlug, p.data.title, Number(p.data.kategorier.includes("30-minutter")), Number(m.has(p)),
       [...new Set([...(p.data.emner ?? []).map((e) => emner[e] ?? e), ...(p.data.ingredienser ?? []).flatMap((g) => g.punkter.map((i) => i.navn))].join(" ").toLowerCase().match(/[a-zæøåéè]{3,}/g) ?? [])].join(" ")]) };
+  });
+
+  // Madplanen: aftensmad med opskrift til et antal personer. Hver ingrediens er [vare, mængde, enhed, tekst, evt.].
+  const ENHED = /^(?:lille |stor |stort |store |små )?(dåser?|poser?|bundt(?:er)?|glas|pakker?|bakker?|kugler?|fed|håndfulde?|kartoner?|flasker?|ruder?)\s+/i;
+  cfg.addFilter("madplandata", (alle, filtre, katalog) => {
+    const typer = filtre.type.map((slug) => ({ slug, navn: katalog[slug].navn }));
+    const retter = alle.filter(({ data: d }) => d.type === "opskrift" && d.ingredienser && d.kategorier.includes("aftensmad") && d.portioner && /^person/i.test(d.portionsenhed)).map((p) => {
+      const { data: d } = p, i = d.ingredienser.flatMap((g) => g.punkter).map(({ maengde = "", enhed = "", navn }) => {
+        const vare = genkend(navn), evt = /^\s*(evt|eventuelt)\b/i.test(navn), e = !enhed && maengde && navn.match(ENHED);
+        return [vare ?? "", maengde, e ? e[1].toLowerCase() : enhed, (e ? navn.replace(e[0], "") : navn).replace(/\*/g, "").replace(/^\s*(evt\.?|eventuelt)\s+/i, "").trim(), Number(evt)];
+      });
+      const jul = [...d.kategorier, ...(d.emner ?? [])].includes("jul"), sommer = [...d.kategorier, ...(d.emner ?? [])].some((x) => ["grill", "sommer"].includes(x));
+      return { s: p.fileSlug, t: d.title, p: d.portioner, k: cfg.getFilter("filtertegn")(p, filtre, typer).split(" ").filter(Boolean), ...(jul ? { saeson: "jul" } : sommer ? { saeson: "sommer" } : {}), i };
+    // Tilbehør uden kød, fisk eller grønt som bærende råvare er ikke en middag i sig selv.
+    }).filter((r) => r.i.some(([v]) => (varer.find((x) => x.id === v)?.vaegt ?? 0) === 3) || r.k.includes("type:vegetarisk"));
+    return { afdelinger, varer: Object.fromEntries(varer.map(({ id, ord, ...v }) => [id, v])), retter };
   });
 
   cfg.addCollection("opskrifter", (api) => api.getFilteredByGlob("src/opskrifter/*.md").sort((a, b) => b.data.dato - a.data.dato || a.fileSlug.localeCompare(b.fileSlug)));

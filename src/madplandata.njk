@@ -1,0 +1,5 @@
+---
+permalink: /madplan.json
+eleventyExcludeFromCollections: true
+---
+{{ collections.opskrifter | madplandata(filtre, katalog) | json | safe }}
