@@ -18,6 +18,7 @@ Opskriftsside i Eleventy. Afløser WordPress-siden dagenstallerken.dk (605 opsla
 - Tøm køleskabet (`/toem-koeleskabet/`): `match.js` regner, `koeleskab.js` viser. Kender varerne fra `varer.json` via `varer.js`, som også bygningen bruger.
 - Kogetilstand: `kog.js`, og `tid.js` finder tiderne i trinnene. Ure laves kun af tider, der står som tal i teksten.
 - Min kogebog (`/min-kogebog/`): `gemt.js` læser og skriver i browseren, `hjerte.js` sætter hjerter på alle kort.
+- Spørgsmål og svar (`/faq/`): `src/_data/faq.json`. Svar om mad hentes fra opskriftens egen tekst med `opskrift` og `fra`, så de aldrig skrives to steder. Svarene kommer også i `llms.txt`.
 - `src/sider/`: om, kontakt, basislager, privatlivspolitik og 404.
 
 ## Regler

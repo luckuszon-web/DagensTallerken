@@ -13,8 +13,16 @@ Dansk opskriftsside med {{ (collections.opskrifter | typen("opskrift")).length }
 {% endif %}{% endfor %}- [Inspiration]({{ "/category/inspiration/" | absoluteUrl(site.url) }})
 - [Ugens madplan med indkøbsseddel]({{ "/madplan/" | absoluteUrl(site.url) }})
 - [Tøm køleskabet, find en ret med det du har]({{ "/toem-koeleskabet/" | absoluteUrl(site.url) }})
+- [Spørgsmål og svar]({{ "/faq/" | absoluteUrl(site.url) }})
 - [Basislager]({{ "/basislager/" | absoluteUrl(site.url) }})
 
 ## Om
 - [Om Dagens tallerken]({{ "/velkommen/" | absoluteUrl(site.url) }})
 - [Kontakt]({{ "/contact-us/" | absoluteUrl(site.url) }})
+{% for g in faq | faqSvar(collections.opskrifter, site) %}
+## {{ g.titel }}
+{% for s in g.svar %}
+### {{ s.q }}
+{{ s.html | rentekst | safe }}{% if s.kilde %}
+Kilde: {{ s.kilde.url | absoluteUrl(site.url) }}{% endif %}
+{% endfor %}{% endfor %}

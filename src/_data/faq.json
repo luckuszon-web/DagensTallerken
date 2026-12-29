@@ -1,0 +1,222 @@
+[
+ {
+  "id": "aftensmad",
+  "titel": "Find aftensmad",
+  "svar": [
+   {
+    "q": "Hvad skal vi have til aftensmad i dag?",
+    "svar": "Vælg efter tid, råvare eller slags ret på [siden med aftensmad](/alle-opskrifter/aftensmad/). Der er {aftensmad} retter, og {hurtige} af dem er klar på 30 minutter. Kan du ikke bestemme dig, foreslår [forsiden](/) en ny ret hver dag."
+   },
+   {
+    "q": "Hvad kan jeg lave med det, jeg har i køleskabet?",
+    "svar": "Skriv dine varer ind på [Tøm køleskabet](/toem-koeleskabet/), fx squash, fløde og bacon. Så får du de retter, der bruger mest af det, og kan se, hvad du mangler."
+   },
+   {
+    "q": "Hvordan laver jeg en madplan for ugen?",
+    "svar": "Åbn [madplanen](/madplan/), og vælg mellem 1 og 14 aftener. Du får forslag til retter, som du kan bytte ud, og en indkøbsseddel, der lægger varerne fra alle retterne sammen."
+   },
+   {
+    "q": "Hvilke retter er klar på 30 minutter?",
+    "svar": "Der er {hurtige} aftensmadsretter, som er klar på 30 minutter. Du finder dem samlet under [mad på 30 minutter](/alle-opskrifter/aftensmad/mad-paa-30-minutter/)."
+   },
+   {
+    "q": "Er der vegetariske opskrifter?",
+    "svar": "Ja, der er {vegetariske} [vegetariske retter til aftensmad](/alle-opskrifter/aftensmad/vegetarisk/). På madplanen kan du også vælge vegetarisk, så forslagene passer til det."
+   },
+   {
+    "q": "Hvilke varer er gode altid at have hjemme?",
+    "svar": "Se [basislageret](/basislager/), som er listen over de varer, der er gode at have i fryser, skab og køleskab. I opskrifterne er de mærket med en stjerne."
+   }
+  ]
+ },
+ {
+  "id": "ovn-og-airfryer",
+  "titel": "Tid i ovn og airfryer",
+  "svar": [
+   {
+    "q": "Hvor længe skal laks have i ovnen?",
+    "opskrift": "bagt-laks-med-floedeost",
+    "fra": "Hvor længe skal laks have i ovnen?"
+   },
+   {
+    "q": "Hvor længe skal laks have i airfryer?",
+    "opskrift": "bagt-laks-med-floedeost",
+    "fra": "Kan man lave bagt laks med flødeost i airfryer?",
+    "kort": "Cirka 12-15 minutter ved 160-170 grader, afhængigt af tykkelsen."
+   },
+   {
+    "q": "Hvor længe skal kyllingespyd have i airfryer?",
+    "opskrift": "kyllingespyd-med-tortilla-i-airfryer-sproede-kebabspyd-med-kylling",
+    "fra": "Hvor lang tid skal kyllingespyd have i airfryer?"
+   },
+   {
+    "q": "Hvor længe skal spidskål med bacon have i airfryer?",
+    "opskrift": "bagt-spidskaal-med-ost-og-bacon",
+    "fra": "Kan spidskål laves i airfryer?",
+    "kort": "20-25 minutter ved cirka 180-190 grader."
+   },
+   {
+    "q": "Hvor længe skal et helt blomkål have i airfryer?",
+    "opskrift": "helbagt-blomkaal-med-boennecreme-tahindressing-og-sproede-kikaerter",
+    "fra": "Kan helbagt blomkål laves i airfryer?",
+    "kort": "Cirka 35 minutter ved 200 grader."
+   },
+   {
+    "q": "Hvor længe skal kartoffelfritter have i airfryer?",
+    "opskrift": "sproede-kartoffelfritter",
+    "fra": "Kan man lave kartoffelfritter i airfryer?",
+    "kort": "Cirka 15-20 minutter ved 200 grader, når kartoflerne er forkogt."
+   },
+   {
+    "q": "Hvor længe skal bøf Stroganoff simre?",
+    "opskrift": "boef-stroganoff",
+    "fra": "Hvor længe skal bøf Stroganoff simre?",
+    "kort": "Cirka 45 minutter til en time, så kødet bliver mørt."
+   }
+  ]
+ },
+ {
+  "id": "frys-og-gem",
+  "titel": "Frys ned og lav i forvejen",
+  "svar": [
+   {
+    "q": "Kan man fryse kyllingesuppe med ris?",
+    "opskrift": "cremet-kyllingesuppe-med-bacon-og-ris",
+    "fra": "Kan suppen fryses?"
+   },
+   {
+    "q": "Kan man fryse pasta i flødesovs?",
+    "opskrift": "pasta-med-salsiccia",
+    "fra": "Kan retten fryses?",
+    "kort": "Ja, men sovsen kan skille en smule, når du varmer den op."
+   },
+   {
+    "q": "Kan man fryse frikadeller i sovs?",
+    "opskrift": "thai-kyllingefrikadeller-i-cremet-kokossovs",
+    "fra": "Kan retten fryses?"
+   },
+   {
+    "q": "Kan man fryse proteinboller?",
+    "opskrift": "proteinboller",
+    "fra": "Kan proteinboller fryses?"
+   },
+   {
+    "q": "Hvor længe kan risotto holde sig i køleskabet?",
+    "opskrift": "tomatrisotto-roede-ris",
+    "fra": "Kan tomatrisotto gemmes?",
+    "kort": "1-2 dage i en lukket beholder."
+   },
+   {
+    "q": "Kan man lave trifli i forvejen?",
+    "opskrift": "nem-trifli-med-makroner-frugtgroed-og-vaniljecreme",
+    "fra": "Kan jeg lave trifli i forvejen?"
+   },
+   {
+    "q": "Kan man gøre laks med flødeost klar i forvejen?",
+    "opskrift": "bagt-laks-med-floedeost",
+    "fra": "Kan man forberede laks med flødeost i forvejen?"
+   }
+  ]
+ },
+ {
+  "id": "tips",
+  "titel": "Når det driller i køkkenet",
+  "svar": [
+   {
+    "q": "Hvad gør jeg, hvis hollandaisen skiller?",
+    "opskrift": "hollandaise",
+    "fra": "Hvad gør du, hvis din hollandaise skiller?",
+    "kort": "Tag skålen af varmen, og pisk et ekstra helt æg i."
+   },
+   {
+    "q": "Hvordan ved jeg, om kyllingen er færdig uden stegetermometer?",
+    "opskrift": "saftigt-kyllingebryst-med-nem-marinade",
+    "fra": "Hvad gør man, hvis man ikke har et stegetermometer?",
+    "kort": "Skær et lille snit i det tykkeste sted. Kødet skal være hvidt hele vejen igennem, og saften skal være klar."
+   },
+   {
+    "q": "Hvordan bliver kartoffelfritter sprøde i ovnen?",
+    "opskrift": "sproede-kartoffelfritter",
+    "fra": "Hvordan får man kartoffelfritter sprøde i ovnen?"
+   },
+   {
+    "q": "Hvordan får man en cremet flødesovs til pasta?",
+    "opskrift": "pasta-med-groensager-i-cremet-floedesovs",
+    "fra": "Hvordan får man en cremet flødesovs til pasta?"
+   },
+   {
+    "q": "Hvor længe skal kyllingebryst marinere?",
+    "opskrift": "saftigt-kyllingebryst-med-nem-marinade",
+    "fra": "Hvor længe skal kyllingebryst marinere?",
+    "kort": "Mindst cirka 30 minutter, og gerne et par timer i køleskabet."
+   }
+  ]
+ },
+ {
+  "id": "hvad-er",
+  "titel": "Hvad er det for en vare?",
+  "svar": [
+   {
+    "q": "Hvad er gyoza?",
+    "opskrift": "gyoza-fad-i-ovn",
+    "fra": "Hvad er gyoza?"
+   },
+   {
+    "q": "Hvad er orzo?",
+    "opskrift": "lun-orzosalat-med-squash",
+    "fra": "Hvad er orzo, og hvorfor er det genialt?"
+   },
+   {
+    "q": "Hvad er salsiccia?",
+    "opskrift": "pasta-med-salsiccia",
+    "fra": "Hvad er salsiccia?"
+   },
+   {
+    "q": "Hvad er hoisinsauce?",
+    "opskrift": "mongolsk-oksekoed",
+    "fra": "Hvad er hoisinsauce?"
+   },
+   {
+    "q": "Hvad er polenta?",
+    "opskrift": "polenta-ragout",
+    "fra": "Hvad er polenta, og hvad bruges det til?"
+   },
+   {
+    "q": "Hvad er østerssauce?",
+    "opskrift": "oksekoed-i-oesterssauce-med-sproede-groensager",
+    "fra": "Hvad er østerssauce?",
+    "kort": "Østerssauce er en asiatisk sauce lavet på et udtræk af østers, men den smager ikke af østers."
+   }
+  ]
+ },
+ {
+  "id": "siden",
+  "titel": "Om opskrifterne og siden",
+  "svar": [
+   {
+    "q": "Hvad er Dagens tallerken?",
+    "svar": "Dagens tallerken er en dansk opskriftsside med {opskrifter} nemme opskrifter på hverdagsmad til hele familien. Bag siden står Eva Overgaard Andersen, som har fuldtidsjob og to teenagepiger og laver maden hjemme i sit eget køkken. [Læs mere om siden](/velkommen/)."
+   },
+   {
+    "q": "Koster det noget at bruge opskrifterne?",
+    "svar": "Nej, det er gratis at bruge opskrifterne, og du skal ikke oprette dig."
+   },
+   {
+    "q": "Hvor mange personer er opskrifterne til?",
+    "svar": "Opskrifterne er til 4 personer, hvis der ikke står andet. Tryk på plus eller minus ved ingredienserne, så regner siden mængderne om."
+   },
+   {
+    "q": "Hvordan gemmer jeg en opskrift?",
+    "svar": "Tryk på hjertet ved opskriften. Så ligger den i [Min kogebog](/min-kogebog/), hvor du også finder dine egne noter og gemte madplaner. Den gemmes kun i den browser, du bruger, men du kan hente en kopi og lægge den ind på en anden telefon eller computer."
+   },
+   {
+    "q": "Kan siden hjælpe, mens jeg laver mad?",
+    "svar": "Ja. Tryk på \"Begynd at lave mad\" på en opskrift, så får du ét trin ad gangen i stor skrift. Står der en tid i trinnet, kan du trykke på den og starte et ur."
+   },
+   {
+    "q": "Hvem kan jeg spørge om en opskrift?",
+    "svar": "Skriv til [{mail}](mailto:{mail})."
+   }
+  ]
+ }
+]

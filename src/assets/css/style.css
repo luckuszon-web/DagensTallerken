@@ -250,6 +250,24 @@ th { font-weight: 700; }
 .kort-brug { margin-top: 4px; font-size: 1.0625rem; line-height: 1.3; }
 .kort-brug + .kort-tid { line-height: 1.3; }
 
+/* Spørgsmål og svar */
+.faq { display: grid; grid-template-columns: 250px minmax(0, 760px); align-items: start; gap: 40px; }
+.faq-emner { position: sticky; top: 16px; }
+.faq-emner a { display: block; padding-block: 7px; font-weight: 700; text-decoration: none; }
+.faq-emner a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.faq section + section { margin-top: 36px; }
+.faq section h2 { margin-bottom: 6px; }
+.faq details { border-bottom: 1px solid var(--linje); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 6px 6px 0; border: solid var(--tekst); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { margin-bottom: -4px; transform: rotate(225deg); }
+.faq summary h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; }
+.faq summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.faq-svar { padding-bottom: 18px; }
+.faq-svar > * + * { margin-top: 10px; }
+.faq-svar ul { padding-left: 1.2em; list-style: disc; }
+
 /* Kogebogen */
 .kort-boks { position: relative; }
 .hjerte { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); }
@@ -307,6 +325,10 @@ body > .ure { position: fixed; z-index: 14; inset: auto 0 0; padding-bottom: env
 @media (max-width: 1000px) {
   .tallerkener { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 12px; }
   .oversigt { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .faq-emner { position: static; }
+  .faq-emner ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .faq-emner a { padding-block: 10px; text-decoration: underline; }
   .gitter-3 { grid-template-columns: repeat(3, 1fr); }
   .aabn-filtre { display: block; }
   .filtre { display: none; }

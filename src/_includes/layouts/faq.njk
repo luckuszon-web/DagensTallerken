@@ -1,0 +1,26 @@
+{% extends "layouts/base.njk" %}
+{% block hoved %}<script type="application/ld+json">{{ faq | faqSvar(collections.opskrifter, site) | faqSchema(page.url, site) | json | safe }}</script>{% endblock %}
+{% block indhold %}
+{%- set grupper = faq | faqSvar(collections.opskrifter, site) %}
+<div class="ramme side-top">
+  <nav class="stier" aria-label="Brødkrummer"><a href="/">Forside</a></nav>
+  <h1>{{ title }}</h1>
+  <p class="intro">{{ intro }}</p>
+</div>
+<div class="ramme side faq">
+  <nav class="faq-emner" aria-label="Emner"><ul>{% for g in grupper %}<li><a href="#{{ g.id }}">{{ g.titel }}</a></li>{% endfor %}</ul></nav>
+  <div>
+  {%- for g in grupper %}
+  <section aria-labelledby="{{ g.id }}">
+    <h2 id="{{ g.id }}">{{ g.titel }}</h2>
+    {%- for s in g.svar %}
+    <details>
+      <summary><h3>{{ s.q }}</h3></summary>
+      <div class="faq-svar">{{ s.html | safe }}{% if s.kilde %}<p class="note">Fra opskriften <a href="{{ s.kilde.url }}">{{ s.kilde.titel }}</a></p>{% endif %}</div>
+    </details>
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+  </div>
+</div>
+{% endblock %}

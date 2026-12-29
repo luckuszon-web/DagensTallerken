@@ -2,6 +2,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import fs from "node:fs";
 import viderestillinger from "./src/_data/viderestillinger.js";
+import { findSvar } from "./scripts/svar.mjs";
 import { afdelinger, genkend, varer } from "./scripts/varer.mjs";
 import { dagensNummer } from "./src/assets/js/dagens.js";
 
@@ -109,6 +110,24 @@ export default function (cfg) {
     }).filter((r) => r.i.some(([v]) => (varer.find((x) => x.id === v)?.vaegt ?? 0) === 3) || r.k.includes("type:vegetarisk"));
     return { afdelinger, varer: Object.fromEntries(varer.map(({ id, ord, ...v }) => [id, v])), retter };
   });
+
+  // FAQ: svar om mad hentes fra opskriften, og antal tælles, når siden bygges. Mangler et svar efter en ny import, stopper bygningen.
+  const faqSvar = (faq, alle, site) => {
+    const mad = alle.filter((p) => p.data.type === "opskrift"), i = (...k) => mad.filter((p) => k.every((x) => p.data.kategorier.includes(x))).length;
+    const tal = { opskrifter: mad.length, aftensmad: i("aftensmad"), hurtige: i("aftensmad", "30-minutter"), vegetariske: i("aftensmad", "vegetarisk"), mail: site.email };
+    return faq.map((g) => ({ ...g, svar: g.svar.map(({ q, svar, kort, opskrift, fra }) => {
+      const p = opskrift && alle.find((x) => x.fileSlug === opskrift), t = opskrift ? p && findSvar(p.rawInput, fra) : svar.replace(/\{(\w+)\}/g, (_, n) => tal[n]);
+      if (!t) throw new Error(`FAQ: svaret på "${fra}" findes ikke i ${opskrift}`);
+      // Det korte svar må kun bruge tal, som også står i opskriften.
+      if (kort?.match(/\d+/g)?.some((n) => !t.match(/\d+/g)?.includes(n))) throw new Error(`FAQ: tallene i det korte svar på "${q}" står ikke i ${opskrift}`);
+      return { q, html: retLinks(md.render(kort ? `**${kort}**\n\n${t.replace(/^Ja, (.)/, (_, b) => b.toUpperCase())}` : t)), kilde: p && { titel: p.data.title, url: `/${opskrift}/` } };
+    }) }));
+  };
+  cfg.addFilter("faqSvar", faqSvar);
+  const ren = (html) => html.replace(/<\/(p|li|h\d)>/g, " ").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  cfg.addFilter("rentekst", ren);
+  cfg.addFilter("faqSchema", (grupper, url, site) => ({ "@context": "https://schema.org", "@type": "FAQPage", url: new URL(url, site.url).href, name: "Spørgsmål og svar", inLanguage: "da-DK", publisher: { "@type": "Organization", name: site.name, url: `${site.url}/` },
+    mainEntity: grupper.flatMap((g) => g.svar.map((s) => ({ "@type": "Question", name: s.q, acceptedAnswer: { "@type": "Answer", text: ren(s.html), ...(s.kilde && { url: new URL(s.kilde.url, site.url).href }) } }))) }));
 
   // Tøm køleskabet: [adresse, titel, mærker, varer]. En vare er et nummer i listen, eller forfatterens tekst, når den er ukendt eller hører til en bred gruppe.
   cfg.addFilter("koeleskabsdata", (alle) => {
