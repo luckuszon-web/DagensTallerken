@@ -1,8 +1,10 @@
 // Viser madplanen. Selve beregningen ligger i plan.js.
-import { deltes, fraLink, indkoeb, lavPlan, raavarer, tilLink } from "./plan.js";
+import { deltes, fraLink, indkoeb, lavPlan, MAKS_AFTENER, raavarer, tilLink } from "./plan.js";
 
 const $ = (v) => document.querySelector(v), rod = new URL("../../", import.meta.url), NOEGLE = "madplan";
 const DAGE = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
+const dag = (n) => DAGE[n % 7] + (n > 6 ? " i uge 2" : "");
+const aftenerTekst = (n) => `${n} ${n === 1 ? "aften" : "aftener"}`;
 const el = (tag, egenskaber = {}, ...boern) => { const e = Object.assign(document.createElement(tag), egenskaber); e.append(...boern); return e; };
 const og = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} og ${l.at(-1)}`;
 const personerTekst = (n) => `${n} ${n === 1 ? "person" : "personer"}`;
@@ -16,7 +18,7 @@ const gem = () => { try { localStorage.setItem(NOEGLE, JSON.stringify(t)); } cat
 let t = laes() ?? start(), data, plan = [], vist = []; // vist: retter, der er byttet væk
 
 const saetForm = () => form.querySelectorAll("input").forEach((i) => {
-  i.checked = i.name === "aftener" ? Number(i.value) === t.pladser.length : t.oensker.includes(`${i.name}:${i.value}`);
+  i.checked = t.oensker.includes(`${i.name}:${i.value}`);
 });
 
 function beregn(pladser) {
@@ -33,7 +35,7 @@ function visRet(ret, n) {
   const behold = el("button", { className: "knap-stille", type: "button", textContent: laast ? "Beholdes" : "Behold" }), byt = el("button", { className: "knap-stille", type: "button", textContent: "Byt", disabled: laast });
   behold.setAttribute("aria-pressed", String(laast)); behold.setAttribute("aria-label", `Behold ${ret.t}`); byt.setAttribute("aria-label", `Byt ${ret.t}`);
   behold.dataset.behold = n; byt.dataset.byt = n;
-  return el("li", {}, billede, el("p", { className: "dag", textContent: DAGE[n] }), el("h2", {}, el("a", { href: url, textContent: ret.t })), el("div", {}, el("p", { className: "grund", textContent: grund }), el("div", { className: "knapper" }, byt, behold)));
+  return el("li", {}, billede, el("p", { className: "dag", textContent: dag(n) }), el("h2", {}, el("a", { href: url, textContent: ret.t })), el("div", {}, el("p", { className: "grund", textContent: grund }), el("div", { className: "knapper" }, byt, behold)));
 }
 
 function visSeddel() {
@@ -55,11 +57,12 @@ function visSeddel() {
 function vis() {
   const retter = plan.filter(Boolean);
   $("[data-uge]").replaceChildren(...plan.flatMap((p, n) => (p ? [visRet(p, n)] : [])));
-  $("[data-status]").textContent = `${retter.length} ${retter.length === 1 ? "aften" : "aftener"}`;
+  $("[data-status]").textContent = aftenerTekst(retter.length);
+  $("[data-aftener]").textContent = aftenerTekst(plan.length); $("[data-faerre-aftener]").disabled = plan.length <= 1; $("[data-flere-aftener]").disabled = plan.length >= MAKS_AFTENER;
   const mangler = plan.length - retter.length, tom = $("[data-tom]");
-  tom.hidden = !mangler; tom.textContent = !mangler ? "" : retter.length ? `Kun ${retter.length} ${retter.length === 1 ? "ret" : "retter"} passer til alle jeres ønsker. Fjern et ønske for at fylde resten af ugen.` : "Ingen retter passer til alle jeres ønsker. Prøv at fjerne et af dem.";
+  tom.hidden = !mangler; tom.textContent = !mangler ? "" : retter.length ? `Kun ${retter.length} ${retter.length === 1 ? "ret" : "retter"} passer til alle jeres ønsker. Fjern et ønske for at fylde resten.` : "Ingen retter passer til alle jeres ønsker. Prøv at fjerne et af dem.";
   const delt = deltes(plan, data.varer).sort((a, b) => data.varer[b.vare].vaegt - data.varer[a.vare].vaegt)[0], linje = $("[data-deles]");
-  linje.hidden = !delt; linje.textContent = delt ? `Ét køb, flere middage: ${data.varer[delt.vare].navn.toLowerCase()} bruges ${og(delt.aftener.map((n) => DAGE[n].toLowerCase()))}.` : "";
+  linje.hidden = !delt; linje.textContent = delt ? `Ét køb, flere middage: ${data.varer[delt.vare].navn.toLowerCase()} bruges ${og(delt.aftener.map((n) => dag(n).toLowerCase()))}.` : "";
   $("[data-aabn-filtre]").textContent = t.oensker.length ? `Tilpas (${t.oensker.length})` : "Tilpas";
   $("[data-seddel]").hidden = !retter.length;
   visSeddel(); gem();
@@ -68,15 +71,15 @@ function vis() {
 const fokus = (v) => $(v)?.focus({ preventScroll: true });
 
 form.addEventListener("submit", (e) => e.preventDefault());
-form.addEventListener("change", ({ target: i }) => {
-  if (i.name === "aftener") {
-    const n = Number(i.value); // Behold dem, der er der, og fyld kun op.
-    beregn(Array.from({ length: n }, (_, k) => t.pladser[k] ?? null));
-  } else {
-    t.oensker = [...form.querySelectorAll("[name=tid]:checked, [name=behov]:checked, [name=raavare]:checked, [name=type]:checked")].map((b) => `${b.name}:${b.value}`);
-    vist = []; beregn(kunLaaste());
-  }
-  vis();
+form.addEventListener("change", () => {
+  t.oensker = [...form.querySelectorAll("input:checked")].map((b) => `${b.name}:${b.value}`);
+  vist = []; beregn(kunLaaste()); vis();
+});
+// Flere aftener fylder på. Færre fjerner den sidste ret, der ikke er låst.
+$("[data-flere-aftener]").addEventListener("click", () => { beregn([...t.pladser, null]); vis(); });
+$("[data-faerre-aftener]").addEventListener("click", () => {
+  const fri = t.pladser.findLastIndex((s) => !t.laast.includes(s));
+  beregn(t.pladser.toSpliced(fri < 0 ? t.pladser.length - 1 : fri, 1)); vis();
 });
 $("[data-ny]").addEventListener("click", () => { vist = t.pladser.filter((s) => s && !t.laast.includes(s)); t.streget = []; beregn(kunLaaste()); vis(); });
 $("[data-uge]").addEventListener("click", ({ target }) => {

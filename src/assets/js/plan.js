@@ -1,6 +1,7 @@
 // Ren beregning af madplan og indkøbsseddel. Ingen adgang til siden, så den kan testes for sig.
 import { etTal, vis } from "./tal.js";
 
+export const MAKS_AFTENER = 14;
 const varerI = (ret) => new Set(ret.i.filter(([v, , , , evt]) => v && !evt).map(([v]) => v));
 // Forskellige grupper skal alle passe, men inden for råvare og type er ét match nok.
 export const passer = (ret, oensker) => {
@@ -24,7 +25,7 @@ export function lavPlan({ retter, varer, pladser, oensker = [], undgaa = [], fro
     // Retter, der bruger en råvare mere fra ugens køb, kommer foran. Gentagne typer trækkes ned.
     const point = (r) => Math.min([...varerI(r)].filter((v) => varer[v].vaegt > 1 && brugt.has(v)).length, 2) * 1.5 - r.k.reduce((s, k) => s + (typer[k] ?? 0), 0) + stoej.get(r);
     const frie = egnede.filter((r) => !plan.includes(r)), uden = (l) => { const x = l.filter((r) => !undgaa.includes(r.s)); return x.length ? x : l; };
-    const varieret = frie.filter((r) => koedvalg || ![...koedI(r)].some((k) => koed[k] >= 2));
+    const varieret = frie.filter((r) => koedvalg || ![...koedI(r)].some((k) => koed[k] >= 2 * Math.ceil(plan.length / 7)));
     const mulige = uden(varieret.length ? varieret : frie);
     plan[n] = mulige.reduce((b, r) => { const p = point(r); return !b || p > b[0] ? [p, r] : b; }, null)?.[1] ?? null;
   }
@@ -80,6 +81,6 @@ export function indkoeb(plan, { varer, afdelinger, personer }) {
 // Delelinket indeholder kun retter og antal personer.
 export const tilLink = (plan, personer) => `?${new URLSearchParams({ retter: plan.filter(Boolean).map((ret) => ret.s).join(","), personer })}`;
 export const fraLink = (soeg, retter) => {
-  const p = new URLSearchParams(soeg), kendt = new Set(retter.map((r) => r.s)), slugs = (p.get("retter") ?? "").split(",").filter((s) => kendt.has(s)).slice(0, 7), n = Number(p.get("personer"));
+  const p = new URLSearchParams(soeg), kendt = new Set(retter.map((r) => r.s)), slugs = (p.get("retter") ?? "").split(",").filter((s) => kendt.has(s)).slice(0, MAKS_AFTENER), n = Number(p.get("personer"));
   return slugs.length ? { retter: [...new Set(slugs)], personer: n >= 1 && n <= 12 ? Math.round(n) : 4 } : null;
 };

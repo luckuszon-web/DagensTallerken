@@ -13,7 +13,7 @@
   <form class="filtre" id="filtre" aria-label="Tilpas madplanen">
     <div class="filtre-top"><h2>Tilpas</h2><button class="ikonknap" type="button" data-luk-filtre aria-label="Luk"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <div class="filtre-indhold">
-      <fieldset><legend>Hvor mange aftener?</legend><div class="aftener">{% for n in [3, 5, 7] %}<label><input type="radio" name="aftener" value="{{ n }}"{% if n == 5 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+      <fieldset><legend>Hvor mange aftener?</legend><div class="portioner aftener"><button type="button" data-faerre-aftener aria-label="Færre aftener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14"/></svg></button><output aria-live="polite" data-aftener>5 aftener</output><button type="button" data-flere-aftener aria-label="Flere aftener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></fieldset>
       <fieldset><legend>Hvad skal maden kunne?</legend><ul class="valg">{{ valg("tid", "30", "Klar på 30 minutter") }}{% for f in filtre.behov %}{% if f.id != "rester" %}{{ valg("behov", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
       <fieldset><legend>Hvad har I lyst til?</legend><ul class="valg">{% for f in filtre.raavare %}{% if loop.index < 6 %}{{ valg("raavare", f.id, f.navn) }}{% endif %}{% endfor %}</ul></fieldset>
       <fieldset><legend>Hvilken slags ret?</legend><ul class="valg">{% for t in ["vegetarisk", "gryderetter", "pasta-og-nudler", "ovnret", "one-pot", "asiatisk", "tex-mex", "maaltidssalat", "klassisk", "sundere-mad"] %}{{ valg("type", t, katalog[t].navn) }}{% endfor %}</ul></fieldset>
@@ -46,7 +46,7 @@
   <h2>Sådan bliver planen lagt</h2>
   <div class="broedtekst">
     <p>Siden vælger blandt sidens egne opskrifter på aftensmad og holder sig til det, I har valgt.</p>
-    <p>Derefter kigger den på hele ugen. Har I købt spidskål eller hakket oksekød til én aften, vælger den gerne en ret mere, der bruger resten. Der kommer højst to retter med samme slags kød, medmindre I selv beder om det.</p>
+    <p>Derefter kigger den på hele ugen. Har I købt spidskål eller hakket oksekød til én aften, vælger den gerne en ret mere, der bruger resten. Der kommer højst to retter om ugen med samme slags kød, medmindre I selv beder om det.</p>
     <p>Indkøbssedlen lægger samme vare sammen på tværs af retterne. Det, de fleste har i skabet, står for sig selv, så du lige kan tjekke efter. Listen bygger på mit <a href="/basislager/">basislager</a>.</p>
     <p>Dine valg gemmes kun i din egen browser. Du skal ikke oprette dig.</p>
   </div>
