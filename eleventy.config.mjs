@@ -35,18 +35,22 @@ export default function (cfg) {
   cfg.addFilter("tal", (n) => Number(n).toLocaleString("da-DK", { maximumFractionDigits: 1 }));
   cfg.addFilter("hovedkategori", (slugs, katalog) => slugs.map((s) => katalog[s]).find((k) => k && !k.under));
   cfg.addFilter("dagens", (liste) => { const m = mulige(liste); return m[dagensNummer(m.length)]; });
+  // Et filter rammer enten på emner eller på en fast liste af retter ("retter" i filtre.json, fx protein, som er skønnet med scripts/protein.mjs).
+  const rammer = (x, p) => x.retter ? x.retter.includes(p.fileSlug) : x.emner.some((e) => (p.data.emner ?? []).includes(e));
   // Mærkater, som filtrene på oversigtssiden slår op i.
-  cfg.addFilter("filtertegn", ({ data: { kategorier = [], emner = [] } }, f, under = [], medEmner) => [
+  cfg.addFilter("filtertegn", (p, f, under = [], medEmner, { kategorier = [], emner = [] } = p.data) => [
     ...(kategorier.includes("30-minutter") ? ["tid:30"] : []),
     ...under.filter((u) => kategorier.includes(u.slug)).map((u) => `type:${u.slug}`),
-    ...["raavare", "behov"].flatMap((g) => f[g].filter((x) => x.emner.some((e) => emner.includes(e))).map((x) => `${g}:${x.id}`)),
+    ...["raavare", "behov"].flatMap((g) => f[g].filter((x) => rammer(x, p)).map((x) => `${g}:${x.id}`)),
     ...(medEmner ? emner.map((e) => `emne:${e}`) : []),
   ].join(" "));
   // Kun de valg, der kan skille retterne på netop denne oversigt.
   cfg.addFilter("filtervalg", (retter, f, under) => {
-    const skiller = (test) => { const n = retter.filter(({ data: d }) => test(d.kategorier ?? [], d.emner ?? [])).length; return n > 0 && n < retter.length; };
-    return { tid: skiller((k) => k.includes("30-minutter")), type: under.filter((u) => u.slug !== "30-minutter" && skiller((k) => k.includes(u.slug))),
-      ...Object.fromEntries(["raavare", "behov"].map((g) => [g, f[g].filter((x) => skiller((_, e) => x.emner.some((y) => e.includes(y))))])) };
+    const ukendt = f.behov.flatMap((x) => x.retter ?? []).find((s) => !fs.existsSync(`src/opskrifter/${s}.md`));
+    if (ukendt) throw new Error(`filtre.json: retten "${ukendt}" findes ikke`);
+    const skiller = (test) => { const n = retter.filter(test).length; return n > 0 && n < retter.length; }, kat = (slug) => skiller((p) => (p.data.kategorier ?? []).includes(slug));
+    return { tid: kat("30-minutter"), type: under.filter((u) => u.slug !== "30-minutter" && kat(u.slug)),
+      ...Object.fromEntries(["raavare", "behov"].map((g) => [g, f[g].filter((x) => skiller((p) => rammer(x, p)))])) };
   });
   cfg.addFilter("brugteEmner", (retter) => [...new Set(retter.flatMap((p) => p.data.emner ?? []))].map((e) => { const n = emner[e] ?? e; return { id: e, navn: n[0].toUpperCase() + n.slice(1) }; }).sort((a, b) => a.navn.localeCompare(b.navn, "da")));
 

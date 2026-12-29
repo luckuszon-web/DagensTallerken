@@ -19,6 +19,7 @@
     "q": "Hvilke retter er klar på 30 minutter?",
     "svar": "Der er {hurtige} aftensmadsretter, som er klar på 30 minutter. Du finder dem samlet under [mad på 30 minutter](/alle-opskrifter/aftensmad/mad-paa-30-minutter/)."
    },
+   {"q": "Hvilken aftensmad er rig på protein?", "svar": "Vælg [Masser af protein](/alle-opskrifter/aftensmad/?behov=proteinrig) under aftensmad, eller slå det til på [madplanen](/madplan/). Retterne giver mindst 30 g protein pr. person, og mindst 20 % af energien kommer fra protein. Det er et skøn ud fra opskriftens mængder og tal fra DTU Fødevareinstituttets database [Frida](https://frida.fooddata.dk/)."},
    {
     "q": "Er der vegetariske opskrifter?",
     "svar": "Ja, der er {vegetariske} [vegetariske retter til aftensmad](/alle-opskrifter/aftensmad/vegetarisk/). På madplanen kan du også vælge vegetarisk, så forslagene passer til det."
