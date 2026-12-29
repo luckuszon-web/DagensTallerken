@@ -10,6 +10,30 @@ billede:
   alt: "Flæskestegssandwich"
 kategorier: ["30-minutter", "aftensmad", "burger", "frokost", "lune-frokostretter", "sandwich-wraps-og-broed"]
 emner: ["billigt", "boern", "flaeskesteg", "nemt", "rester"]
+ingredienser:
+  - gruppe: "Flæskestegssandwich til 4 personer"
+    punkter:
+      - maengde: "8"
+        navn: "skiver flæskesteg"
+      - maengde: "4"
+        navn: "grove burgerboller"
+      - maengde: "2"
+        navn: "snackpebre i tynde skiver"
+      - maengde: "2"
+        navn: "avocado i tynde skiver"
+      - navn: "Frisk spinat eller anden type salat"
+      - navn: "Syltede rødløg eller frisk rødløg i tynde skiver"
+      - navn: "Rødkål"
+      - navn: "Agurkesalat"
+      - navn: "Mayonnaise"
+      - navn: "Evt. 4 træspyd"
+fremgangsmaade:
+  - trin:
+      - "Tænd ovnen på 225 grader. Stil stegen i ovnen til sværen er boblet op og stegen er lun. Skær den i 8 skiver."
+      - "Lun bollerne og smør dem med mayonnaise."
+      - "Læg salat, avocado og peberfrugt på underdelen."
+      - "Læg rødkål, agurkesalat, rødløg og flæskesteg på overdelen. Flæskestegen “holder” nu på de øvrige ting, så de ikke falder af, når du vender overdelen om og lægger den på underdelen."
+      - "Hold evt din flæskestegsandwich samlet med et træspyd."
 ---
 Flæskestegssandwich er den skønneste måde at bruge en rest flæskesteg!
 
@@ -18,24 +42,3 @@ Steg en kæmpe [flæskesteg](/flaeskesteg/) og få mad til flere middage på én
 Selvom du steger flæskestegen dagen før, kan du sagtens genskabe de sprøde svær ved at give stegen ca. 10 minutter i ovnen ved 225-250 grader. Hold øje med hvornår sværen begynder at boble, så den bliver tilpas sprød, men ikke får for meget. Vigtigst er det, at du gemmer et helt stykke steg og ikke skærer den i skiver på dag ét.
 
 Når sandwichen fyldes med gode sager som salat, peberfrugt og avocado bliver der rigeligt til et helt måltid. Er der plads til mere i maven, kan du altid toppe måltidet med ovnkartofler eller bønnefritter.
-
-## Flæskestegssandwich til 4 personer
-
--   8 skiver [flæskesteg](/flaeskesteg/)
--   4 grove [burgerboller](/grove-burgerboller/)
--   2 snackpebre i tynde skiver
--   2 avocado i tynde skiver
--   Frisk spinat eller anden type salat
--   [Syltede rødløg](/kryddersyltet-roedloeg/) eller frisk rødløg i tynde skiver
--   Rødkål
--   Agurkesalat
--   Mayonnaise
--   Evt. 4 træspyd
-
-### Sådan gør du
-
-1.  Tænd ovnen på 225 grader. Stil stegen i ovnen til sværen er boblet op og stegen er lun. Skær den i 8 skiver.
-2.  Lun bollerne og smør dem med mayonnaise.
-3.  Læg salat, avocado og peberfrugt  på underdelen.
-4.  Læg rødkål, agurkesalat, rødløg og flæskesteg på overdelen. Flæskestegen “holder” nu på de øvrige ting, så de ikke falder af, når du vender overdelen om og lægger den på underdelen.
-5.  Hold evt din flæskestegsandwich samlet med et træspyd.

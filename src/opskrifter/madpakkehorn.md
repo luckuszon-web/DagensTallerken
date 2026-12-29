@@ -10,73 +10,106 @@ billede:
   alt: "Madpakkehorn"
 kategorier: ["broed-og-boller", "frokost", "madpakker-og-paalaeg", "morgenmad-og-broed", "sandwich-wraps-og-broed"]
 emner: ["billigt", "boern", "ost", "skinke", "spinat"]
+ingredienser:
+  - gruppe: "Basisdej, ca. 24 stk"
+    punkter:
+      - maengde: "1"
+        navn: "pakke gær"
+      - maengde: "3½"
+        enhed: "dl"
+        navn: "mælk"
+      - maengde: "1"
+        navn: "æg"
+      - maengde: "50"
+        enhed: "g"
+        navn: "flydende margarine eller blødt smør"
+      - maengde: "25"
+        enhed: "g"
+        navn: "sukker"
+      - maengde: "½"
+        enhed: "tsk"
+        navn: "salt"
+      - maengde: "100"
+        enhed: "g"
+        navn: "groft mel, f.eks. fuldkornsmel eller grahamsmel"
+      - maengde: "500"
+        enhed: "g"
+        navn: "hvedemel"
+      - navn: "Mælk til pensling (kan erstattes af pisket æg, der giver en flottere farve)"
+  - gruppe: "Pølsehorn"
+    punkter:
+      - maengde: "1"
+        navn: "portion dej"
+      - maengde: "24"
+        navn: "små eller 12 store pølser skåret i halve"
+      - maengde: "2"
+        enhed: "spsk"
+        navn: "ketchup"
+      - maengde: "1"
+        enhed: "spsk"
+        navn: "koncentreret tomatpure"
+      - maengde: "2"
+        enhed: "tsk"
+        navn: "oregano"
+      - navn: "Evt lidt sesam til drys"
+  - gruppe: "Skinkehorn med spinat og flødeost"
+    punkter:
+      - maengde: "1"
+        navn: "portion dej"
+      - maengde: "100"
+        enhed: "g"
+        navn: "spinat"
+      - maengde: "200"
+        enhed: "g"
+        navn: "skinkestrimler"
+      - maengde: "75"
+        enhed: "g"
+        navn: "flødeost"
+      - maengde: "50"
+        enhed: "g"
+        navn: "hytteost"
+      - navn: "Evt lidt revet ost til drys"
+  - gruppe: "Skinkehorn med peberfrugt og pesto"
+    punkter:
+      - maengde: "1"
+        navn: "portion dej"
+      - maengde: "3-4"
+        enhed: "spsk"
+        navn: "pesto, rød eller grøn"
+      - maengde: "200"
+        enhed: "g"
+        navn: "skinkestrimler"
+      - maengde: "1"
+        navn: "finthakket rød peberfrugt"
+fremgangsmaade:
+  - trin:
+      - "Varm margarinen/smørret sammen med 2 dl mælk. Tilsæt den sidste 1,5 dl, så du får kølet smør/mælkeblandingen ned til håndvarmt."
+      - "Smuldr gæren i en skål og tilsæt smør/mælk (sørg for det kun er lunt/håndvarmt)."
+      - "Tilsæt æg, sukker og salt og bland det hele godt."
+      - "Tilsæt nu melet, hold gerne lidt tilbage og vurder om du skal bruge det hele eller om der skal en smule mere til."
+      - "Hæld lidt mel ud på bordet og ælt dejen grundigt, mindst 5 minutter. Brug gerne en røremaskine."
+      - "Læg dejen tilbage i skålen og dæk den med plastfolie eller et rent viskestykke."
+      - "Stil den til hævning et lunt sted i 1 time (jeg stiller min på gulvet i badeværelset med gulvvarme)."
+      - "Del dejen i 3 dele og rul hver del ud i en cirkel, hvor dejen er ca. ½ cm tyk."
+      - "Rør ketchup med tomatpure og smør dette på dejen. Drys med oregano."
+      - "Skær med en kniv dejen i 8 lige store dele, skær først midt igennem og del i 2 og skær dernæst på tværs, så du har 4 dele. Og del til sidst de 4 dele i 2."
+      - "Læg fyldet på den tykke ende af hver trekant"
+      - "Rul dejen sammen som et horn og læg hornet på en bageplade med bagepapir"
+      - "Lad efterhæve ½ time. Tænd imens ovnen på 225 grader."
+      - "Pensl hornene med lidt mælk og drys evt med lidt topping. Sæt pladen ind midt i ovnen."
+      - "Bag hornene i ca. 12 minutter til de er lysebrune"
+      - "Når hornene er kølet lidt af på bagepladen, tages de af og stilles på en rist."
+      - "Hornene kan, når de er kølet af, pakkes i fryseposer og kommes i fryseren."
 ---
 Madpakkehorn med forskelligt fyld og noget for enhver smag. Alle kender pølsehorn, men hvad med skinkehorn med peberfrugt og pesto? Eller skinkehorn med skinke og spinat og flødeost?
 
 Her er inspiration til lækkert bagværk til madpakken. 
 
-## Basisdej, ca. 24 stk
-
--   1 pakke gær
--   3½ dl mælk
--   1 æg
--   50 g flydende margarine eller blødt smør
--   25 g sukker
--   ½ tsk salt
--   100 g groft mel, f.eks. fuldkornsmel eller grahamsmel
--   500 g hvedemel
--   Mælk til pensling (kan erstattes af pisket æg, der giver en flottere farve)
-
-## Pølsehorn
-
--   1 portion dej
--   24 små eller 12 store pølser skåret i halve
--   2 spsk ketchup
--   1 spsk koncentreret tomatpure
--   2 tsk oregano
--   Evt lidt sesam til drys
-
 <figure><img src="/assets/img/opskrifter/madpakkehorn/poelsehorn-med-drys-urullet.webp" alt="Pølsehorn" loading="lazy"><figcaption>Pølsehorn</figcaption></figure>
-
-## Skinkehorn med spinat og flødeost
-
--   1 portion dej
--   100 g spinat
--   200 g skinkestrimler
--   75 g flødeost
--   50 g hytteost
--   Evt lidt revet ost til drys
 
 <figure><img src="/assets/img/opskrifter/madpakkehorn/skinkehorn-med-spinat-og-floedeost-urullet.webp" alt="Skinkehorn med spinat og flødeost" loading="lazy"><figcaption>Skinkehorn med spinat og flødeost</figcaption></figure>
 
-## Skinkehorn med peberfrugt og pesto
-
--   1 portion dej
--   3-4 spsk pesto, rød eller grøn
--   200 g skinkestrimler
--   1 finthakket rød peberfrugt
-
 <figure><img src="/assets/img/opskrifter/madpakkehorn/skinkehorn-med-pesto-og-peberfrugt-urullet.webp" alt="Skinkehorn med pesto og peberfrugt" loading="lazy"><figcaption>Skinkehorn med pesto og peberfrugt</figcaption></figure>
-
-### Sådan gør du
-
-1.  Varm margarinen/smørret sammen med 2 dl mælk. Tilsæt den sidste 1,5 dl, så du får kølet smør/mælkeblandingen ned til håndvarmt.
-2.  Smuldr gæren i en skål og tilsæt smør/mælk (sørg for det kun er lunt/håndvarmt).
-3.  Tilsæt æg, sukker og salt og bland det hele godt.
-4.  Tilsæt nu melet, hold gerne lidt tilbage og vurder om du skal bruge det hele eller om der skal en smule mere til.
-5.  Hæld lidt mel ud på bordet og ælt dejen grundigt, mindst 5 minutter. Brug gerne en røremaskine.
-6.  Læg dejen tilbage i skålen og dæk den med plastfolie eller et rent viskestykke.
-7.  Stil den til hævning et lunt sted i 1 time (jeg stiller min på gulvet i badeværelset med gulvvarme).
-8.  Del dejen i 3 dele og rul hver del ud i en cirkel, hvor dejen er ca. ½ cm tyk.
-9.  Rør ketchup med tomatpure og smør dette på dejen. Drys med oregano.
-10.  Skær med en kniv dejen i 8 lige store dele, skær først midt igennem og del i 2 og skær dernæst på tværs, så du har 4 dele. Og del til sidst de 4 dele i 2.
-11.  Læg fyldet på den tykke ende af hver trekant
-12.  Rul dejen sammen som et horn og læg hornet på en bageplade med bagepapir
-13.  Lad efterhæve ½ time. Tænd imens ovnen på 225 grader.
-14.  Pensl hornene med lidt mælk og drys evt med lidt topping. Sæt pladen ind midt i ovnen.
-15.  Bag hornene i ca. 12 minutter til de er lysebrune
-16.  Når hornene er kølet lidt af på bagepladen, tages de af og stilles på en rist.
-17.  Hornene kan, når de er kølet af, pakkes i fryseposer og kommes i fryseren.
 
 ## Lækkert bagværk til madpakken
 

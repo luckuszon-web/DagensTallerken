@@ -10,6 +10,49 @@ billede:
   alt: "Mormors kringle"
 kategorier: ["kage", "klassisk", "laekkerier"]
 emner: ["noedder"]
+ingredienser:
+  - gruppe: "Mormors kringle"
+    punkter:
+      - maengde: "50"
+        enhed: "g"
+        navn: "gær"
+      - maengde: "50"
+        enhed: "g"
+        navn: "sukker"
+      - maengde: "200"
+        enhed: "g"
+        navn: "smør (kan erstattes af margarine)"
+      - maengde: "500"
+        enhed: "g"
+        navn: "mel"
+      - maengde: "2"
+        enhed: "dl"
+        navn: "mælk"
+      - maengde: "1"
+        navn: "æg"
+      - navn: "Fyld: Frugtmos eller remonce"
+      - maengde: "1"
+        navn: "æg, sammenpisket til pensling"
+      - maengde: "50"
+        enhed: "g"
+        navn: "mandler, grofthakkede"
+      - maengde: "1"
+        enhed: "spsk"
+        navn: "perlesukker"
+fremgangsmaade:
+  - trin:
+      - "Gær udrøres i sukkeret."
+      - "Smørret smeltes og mælken tilsættes, så blandingen er fingerlun."
+      - "Hæld mælkeblandingen i gæren og tilsæt ægget."
+      - "Tilsæt mel og ælt godt, evt. med håndmixer, da dejen er ret lind."
+      - "Lad dejen forhæve en time i en skål."
+      - "Del dejen i 2. Rul det ene stykke ud på et meldrysset bord til et rektangel."
+      - "Kom fyldet på i en stribe på midten."
+      - "Buk enderne ind og fold de lange sider over, så de overlapper hinanden. Gentag med det andet stykke."
+      - "Læg begge stykker på en bageplade med bagepapir og dæk med plastfolie. Lad efterhæve 1/2 time."
+      - "Varm ovnen op til 225 grader."
+      - "Pensl med æg og drys med hakkede mandler og perlesukker."
+      - "Bages i 15 minutter midt i ovnen."
 ---
 Denne mormor kringle blev bagt i hundredvis af gange gennem min barndom. Opskriften stammer fra min egen mormor og både hun og min mor bagte den altid til gæster. Og nu bager jeg den altid selv, så den er et fast indslag til fødselsdage sammen med mine saftige [fødselsdagsboller](/foedselsdagsboller/).
 
@@ -18,34 +61,6 @@ Hemmeligheden bag den gode smag er både det, at der selvfølgelig er godt med s
 I den originale opskrift smuldres smørret i melet, hvorefter det blandes sammen med det våde. Jeg laver dog dejen som en helt klassisk gærdej i stedet med smeltet smør og landet mælk.
 
 Kringlen kan fryses. Lun den gerne lidt i ovnen inden servering, så smager den som nybagt.
-
-## Mormors kringle
-
--   50 g gær
--   50 g sukker
--   200 g smør (kan erstattes af margarine)
--   500 g mel
--   2 dl mælk
--   1 æg
--   Fyld: Frugtmos eller remonce
--   1 æg, sammenpisket til pensling
--   50 g mandler, grofthakkede
--   1 spsk perlesukker
-
-### Sådan gør du
-
-1.  Gær udrøres i sukkeret.
-2.  Smørret smeltes og mælken tilsættes, så blandingen er fingerlun.
-3.  Hæld mælkeblandingen i gæren og tilsæt ægget.
-4.  Tilsæt mel og ælt godt, evt. med håndmixer, da dejen er ret  lind.
-5.  Lad dejen forhæve en time i en skål.
-6.  Del dejen i 2. Rul det ene stykke ud på et meldrysset bord til et rektangel.
-7.  Kom fyldet på i en stribe på midten.
-8.  Buk enderne ind og fold de lange sider over, så de overlapper hinanden. Gentag med det andet stykke.
-9.  Læg begge stykker på en bageplade med bagepapir og dæk med plastfolie. Lad efterhæve 1/2 time.
-10.  Varm ovnen op til 225 grader.
-11.  Pensl med æg og drys med hakkede mandler og perlesukker.
-12.  Bages i 15 minutter midt i ovnen.
 
 <figure><img src="/assets/img/opskrifter/kringle/kringle-ubagt2.webp" alt="Bøj enderne ind og fold dejen ind fra hver side, så de overlapper hinanden" loading="lazy"><figcaption>Bøj enderne ind og fold dejen ind fra hver side, så de overlapper hinanden</figcaption></figure>
 

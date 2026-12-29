@@ -9,6 +9,34 @@ billede:
   alt: "Gulerodssalat med iceberg og citrondressing"
 kategorier: ["salat", "tilbehoer"]
 emner: ["billigt", "boern", "guleroedder", "nemt", "salat"]
+ingredienser:
+  - punkter:
+      - maengde: "500"
+        enhed: "g"
+        navn: "revne gulerødder (svarer til 1 pose færdigkøbte)"
+        basislager: true
+      - maengde: "1/2"
+        navn: "iceberg i strimler"
+      - maengde: "1/2"
+        navn: "pose rucola"
+      - maengde: "1"
+        navn: "håndfuld rosiner (kan erstattes af tørrede tranebær)"
+        basislager: true
+      - maengde: "3"
+        enhed: "spsk"
+        navn: "citronsaft"
+        basislager: true
+      - maengde: "1"
+        enhed: "spsk"
+        navn: "sukker"
+        basislager: true
+fremgangsmaade:
+  - trin:
+      - "Skræl og riv gulerødderne på den grove side af rivejernet. (Alternativt: Åbn posen med de færdigrevne) Kom dem i en skål."
+      - "Skyl rucolaen, hak den en smule og bland den med gulerødderne."
+      - "Tilføj rosiner."
+      - "Rør citronsaft sammen med sukker til sukkeret er opløst."
+      - "Hæld dressingen over salaten og bland det hele godt sammen."
 ---
 En nem lille frisk salat, som egentlig blot er et lille twist på den “almindelige” gulerodssalat med citrondressing. Her er lidt mere fyld og en smuk farvesammensætning.
 
@@ -18,23 +46,4 @@ Jeg bruger ofte og meget gerne iceberg, da jeg virkelig godt kan lide at den ikk
 
 Vil du gøre det rigtig nemt for dig selv, køber du en pose færdig revne gulerødder. Så er det stort set bare at blande tingene sammen.
 
-## Gulerodssalat med iceberg, rucola og rosiner
-
--   500 g revne gulerødder (svarer til 1 pose færdigkøbte)\*
--   1/2 iceberg i strimler
--   1/2 pose rucola
--   1 håndfuld rosiner\* (kan erstattes af tørrede tranebær)
--   3 spsk citronsaft\*
--   1 spsk sukker\*
-
-\*Ingredienser fra [basislager](/basislager/)
-
 <figure><img src="/assets/img/opskrifter/gulerodssalat/gulerodssalat-med-iceberg.webp" alt="Gulerodssalat med iceberg og citrondressing er en nem og hurtig salat" loading="lazy"><figcaption>Gulerodssalat med iceberg og citrondressing er en nem og hurtig salat</figcaption></figure>
-
-### Sådan gør du
-
-1.  Skræl og riv gulerødderne på den grove side af rivejernet. (Alternativt: Åbn posen med de færdigrevne) Kom dem i en skål.
-2.  Skyl rucolaen, hak den en smule og bland den med gulerødderne.
-3.  Tilføj rosiner.
-4.  Rør citronsaft sammen med sukker til sukkeret er opløst.
-5.  Hæld dressingen over salaten og bland det hele godt sammen.

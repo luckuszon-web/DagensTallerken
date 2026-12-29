@@ -51,6 +51,7 @@ const opslag = await wp("posts", "id,slug,link,date,modified,title,categories,ta
 const kort = await wp("wprm_recipe", "id,recipe");
 const kategorier = await wp("categories", "id,slug,name,parent,count"), emner = await wp("tags", "id,slug,name,count");
 const medier = await wp("media", "id,source_url,alt_text");
+const sider = await wp("pages", "id,slug,link,title,content,modified,yoast_head_json");
 const kortId = new Map(kort.map((k) => [String(k.id), k.recipe]));
 const katId = new Map(kategorier.map((k) => [k.id, k])), emneId = new Map(emner.map((k) => [k.id, k])), medieId = new Map(medier.map((m) => [m.id, m]));
 
@@ -105,6 +106,34 @@ function brødtekst(html, slug, titel, billedjob) {
 // "1/2", "1½", "1 1/2" og "2-3" gemmes som ren tekst. Portionsregneren på siden forstår dem.
 const maengde = (a) => tekst(String(a ?? "")).replace(/\u2044/g, "/").replace(/\s*-\s*/g, "-");
 
+// Ældre opskrifter har ingredienser og trin som lister i teksten. De flyttes over i opskriftskortet, ord for ord.
+function kortFraTekst(html, titel) {
+  const $ = cheerio.load(html, null, false), ingredienser = [], fremgangsmaade = [];
+  $(".wprm-recipe-container,.crp_related").remove();
+  const almindelig = (t) => !t || /sådan gør|fremgang|ingrediens|du skal bruge|tilberedning|opskrift/i.test(t) || t.toLowerCase() === titel.toLowerCase();
+  const over = (e) => { const f = $(e).prevAll().not("figure,.wp-block-image").first(), t = tekst(f.html()); return f.is("h1,h2,h3,h4,h5,h6") || (f.is("p") && t.length < 60 && (f.find("strong,b,em,u").length || /:$/.test(t) || !/[.!?]$/.test(t))) ? { f, t: t.replace(/:$/, "") } : { t: "" }; };
+  $("ul,ol").filter((_, e) => !$(e).parents("ul,ol,table").length).each((_, e) => {
+    const punkter = $(e).children("li").toArray();
+    const { f, t } = over(e), gruppe = almindelig(t) ? "" : t;
+    if (e.tagName === "ol" && punkter.length > 1) {
+      const trin = punkter.map((li) => { const k = $(li).clone(); k.find("figure,img").remove(); return tekst(k.html()); }).filter(Boolean);
+      fremgangsmaade.push({ gruppe, trin });
+      $(e).replaceWith($(e).find("figure").toArray().map((x) => $.html(x)).join(""));
+    } else if (e.tagName === "ul" && punkter.filter((li) => /^\s*([\d½¼¾⅓]|ca\.? \d)/.test($(li).text())).length >= Math.max(1, punkter.length * .3)) {
+      ingredienser.push({ gruppe, punkter: punkter.map((li) => {
+        const hel = tekst($(li).html()), basislager = /\*/.test(hel) || undefined, m = hel.replace(/\*/g, "").replace(/\s+/g, " ").trim().match(/^((?:\d+ )?\d+(?:[.,]\d+)?(?:\s?[-\/]\s?\d+(?:[.,]\d+)?)?|\d*[½¼¾⅓])\s+(?:(g|kg|dl|cl|ml|l|tsk|spsk)\.?\s+)?(.+)$/);
+        return m ? { maengde: maengde(m[1]), enhed: m[2], navn: m[3], basislager } : { navn: hel.replace(/\*/g, "").trim(), basislager };
+      }).filter((i) => i.navn) });
+      $(e).remove();
+    } else return;
+    f?.remove();
+  });
+  $("p").each((_, e) => { if (/^\*\s*ingredienser fra basislager/i.test($(e).text().trim())) $(e).remove(); });
+  // Er der flere dele uden navn, kan man ikke se, hvad der hører sammen. Så beholdes den oprindelige tekst.
+  if ([ingredienser, fremgangsmaade].some((l) => l.filter((g) => !g.gruppe).length > 1)) return undefined;
+  return ingredienser.length && fremgangsmaade.length ? { ingredienser, fremgangsmaade, html: $.html() } : undefined;
+}
+
 // ---------- YAML ----------
 const y = (v) => JSON.stringify(v); // JSON-strenge er gyldig YAML og kan ikke gå i stykker på kolon eller citationstegn
 const yaml = (o, ind = "") => Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)).map(([k, v]) => {
@@ -116,25 +145,27 @@ const yaml = (o, ind = "") => Object.entries(o).filter(([, v]) => v !== undefine
 }).join("\n");
 
 // ---------- Opskrifter ----------
-const billedjob = [], rapport = { opskrift: 0, guide: 0, udenKort: [], udenBillede: [], udenBeskrivelse: [] };
+const billedjob = [], rapport = { opskrift: 0, guide: 0, fraTekst: 0, udenKort: [], udenBillede: [], udenBeskrivelse: [] };
 for (const p of opslag) {
   const titel = tekst(p.title.rendered), seo = p.yoast_head_json ?? {};
   const id = p.content.rendered.match(/wprm-recipe-container-(\d+)/)?.[1], k = id ? kortId.get(id) : undefined;
   const kat = p.categories.map((i) => katId.get(i)?.slug).filter(Boolean), emn = p.tags.map((i) => emneId.get(i)?.slug).filter(Boolean);
-  const ingredienser = (k?.ingredients ?? []).map((g) => ({
+  let ingredienser = (k?.ingredients ?? []).map((g) => ({
     gruppe: tekst(g.name), punkter: g.ingredients.map((i) => {
       const navn = tekst(i.name), note = tekst(i.notes);
       return { maengde: maengde(i.amount), enhed: tekst(i.unit).replace(/\*$/, ""), navn: navn.replace(/\s*\*+$/, ""), note: note.replace(/\s*\*+$/, ""), basislager: /\*$/.test(navn) || /\*$/.test(note) || undefined };
     }).filter((i) => i.navn),
   })).filter((g) => g.punkter.length);
-  const fremgangsmaade = (k?.instructions ?? []).map((g) => ({ gruppe: tekst(g.name), trin: g.instructions.map((t) => tekst(t.text)).filter(Boolean) })).filter((g) => g.trin.length);
+  let fremgangsmaade = (k?.instructions ?? []).map((g) => ({ gruppe: tekst(g.name), trin: g.instructions.map((t) => tekst(t.text)).filter(Boolean) })).filter((g) => g.trin.length);
   const type = kat.includes("inspiration") || (k && !ingredienser.length) ? "guide" : "opskrift";
   rapport[type]++;
+  let indhold = p.content.rendered;
+  if (type === "opskrift" && !ingredienser.length) { const f = kortFraTekst(indhold, titel); if (f) { ({ ingredienser, fremgangsmaade, html: indhold } = f); rapport.fraTekst++; } }
   if (type === "opskrift" && !ingredienser.length) rapport.udenKort.push(p.slug);
 
   const medie = medieId.get(p.featured_media), url = original(medie?.source_url ?? seo.og_image?.[0]?.url ?? k?.image_url);
   if (url) billedjob.push({ url, src: `/assets/img/opskrifter/${p.slug}.webp`, slug: p.slug, hoved: true }); else rapport.udenBillede.push(p.slug);
-  const b = brødtekst(p.content.rendered, p.slug, titel, billedjob);
+  const b = brødtekst(indhold, p.slug, titel, billedjob);
   const beskrivelse = tekst(seo.description).replace(/%\s*%/g, "").trim();
   if (!beskrivelse) rapport.udenBeskrivelse.push(p.slug);
   const antal = Number(k?.rating?.count ?? 0);
@@ -153,6 +184,15 @@ for (const p of opslag) {
 }
 fs.writeFileSync("src/_data/emnenavne.json", JSON.stringify(Object.fromEntries(emner.filter((e) => e.count).sort((a, b) => a.slug.localeCompare(b.slug)).map((e) => [e.slug, tekst(e.name)])), null, 1) + "\n");
 
+// ---------- Sider ----------
+// Titler, beskrivelser og tekster fra de gamle oversigter og faste sider. Lister, søgefelter og knapper laver skabelonerne selv.
+fs.writeFileSync("src/_data/sidetekster.json", JSON.stringify(Object.fromEntries(sider.filter((s) => s.slug !== "kommer-snart").sort((a, b) => a.link.localeCompare(b.link)).map((s) => {
+  const $ = cheerio.load(s.content.rendered, null, false), seo = s.yoast_head_json ?? {};
+  $(".wp-block-query,.wp-block-search,.wp-block-tag-cloud,.wp-block-buttons,.wp-block-kadence-advancedbtn,.wp-block-separator,.wp-block-spacer,form,figure,img,.display-posts-listing").remove();
+  const { md: t } = brødtekst($.html(), s.slug, tekst(s.title.rendered), []);
+  return [lokalt(s.link), { titel: tekst(s.title.rendered), metaTitle: tekst(seo.title), description: tekst(seo.description), opdateret: s.modified.slice(0, 10), tekst: t }];
+})), null, 1) + "\n");
+
 // ---------- Billeder ----------
 // Hovedbilleder hentes altid (stort og 480 px til kort). Billeder i brødteksten kun for de valgte opskrifter.
 const job = billedjob.filter((j) => j.hoved || brodtekst.includes("alle") || brodtekst.includes(j.slug));
@@ -164,7 +204,7 @@ await parallelt([...new Map(job.map((j) => [j.src, j])).values()], 6, async (j) 
   try {
     const buf = Buffer.from(await (await hent(encodeURI(decodeURI(j.url)), 3)).arrayBuffer());
     fs.mkdirSync(path.dirname(ud), { recursive: true });
-    const stort = await sharp(buf).rotate().resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(ud);
+    const stort = await sharp(buf).rotate().resize({ width: j.hoved ? 1200 : 900, height: j.hoved ? 1200 : 1200, fit: "inside", withoutEnlargement: true }).webp({ quality: j.hoved ? 78 : 72 }).toFile(ud);
     maal[j.src] = [stort.width, stort.height];
     if (j.hoved) await sharp(buf).rotate().resize({ width: 480, height: 480, fit: "cover" }).webp({ quality: 68 }).toFile(lille);
     nye++;
@@ -172,7 +212,7 @@ await parallelt([...new Map(job.map((j) => [j.src, j])).values()], 6, async (j) 
 });
 fs.writeFileSync("src/_data/billeder.json", JSON.stringify(Object.fromEntries(Object.entries(maal).sort(([a], [b]) => a.localeCompare(b)))).replace(/\],/g, "],\n") + "\n");
 
-console.log(`${rapport.opskrift} opskrifter og ${rapport.guide} guides. ${nye} nye billeder.`);
+console.log(`${rapport.opskrift} opskrifter og ${rapport.guide} guides. ${rapport.fraTekst} opskriftskort lavet ud fra teksten. ${nye} nye billeder.`);
 console.log(`Uden opskriftskort (${rapport.udenKort.length}): ${rapport.udenKort.join(", ")}`);
 if (rapport.udenBillede.length) console.log(`Uden billede: ${rapport.udenBillede.join(", ")}`);
 console.log(`Uden beskrivelse: ${rapport.udenBeskrivelse.length}`);

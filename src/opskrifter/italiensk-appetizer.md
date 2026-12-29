@@ -10,6 +10,31 @@ billede:
   alt: "Italiensk appetizer"
 kategorier: ["forret", "frokost", "kolde-forretter", "kolde-frokostretter"]
 emner: ["30-minutter", "gaester", "lowcarb", "nemt"]
+ingredienser:
+  - punkter:
+      - maengde: "8"
+        navn: "skiver god kvalitetsskinke"
+      - maengde: "1"
+        navn: "bøtte ricotta"
+      - maengde: "1"
+        navn: "bakke rucola, skyllet og slynget tør"
+      - maengde: "1-2"
+        navn: "kugler god mozzarella"
+      - maengde: "1"
+        navn: "glas oliven"
+      - maengde: "16"
+        navn: "skiver tørret skinke"
+      - maengde: "1"
+        navn: "galiamelon i tern"
+      - navn: "Friske basilikumblade"
+      - navn: "Brød"
+      - navn: "Olivenolie, balsamicoeddike og salt."
+fremgangsmaade:
+  - trin:
+      - "Bred skinkeskiverne ud. Smør dem med ricotta og læg lidt rucola på. Rul skinken sammen og læg dem på et fad."
+      - "Skær mozzarella og melon i mundrette stykker."
+      - "Rul den tørrede skinke til små “rør”"
+      - "Fordel nu ost, oliven, tørret skinke, melon og basilikumblade rundt om skinkerullerne."
 ---
 Gæstemad er bare bedst når det enten kan forberedes i god tid eller kun tager et minimum af tid at smække sammen og sætte på bordet.
 
@@ -20,23 +45,3 @@ Rullerne er supernemme og består bare af et stykke skinke i god kvalitet, der e
 Udover de gode sager på fadet her, serverer jeg et lækkert [langtidshævet brød](/langtidshaevet-speltbroed/), der kan dyppes i god olivenolie , balsamicoeddike og salt. Brødet kan hurtigt røres sammen aftenen før og skal blot sættes i ovnen inden gæsterne kommer, så er der nemt, nybagt brød.
 
 Opskriften her er til 8 personer.
-
-## Italiensk appetizer
-
--   8 skiver god kvalitetsskinke
--   1 bøtte ricotta
--   1 bakke rucola, skyllet og slynget tør
--   1-2 kugler god mozzarella
--   1 glas oliven
--   16 skiver tørret skinke
--   1 galiamelon i tern
--   Friske basilikumblade
--   Brød
--   Olivenolie, balsamicoeddike og salt.
-
-### Sådan gør du
-
-1.  Bred skinkeskiverne ud. Smør dem med ricotta og læg lidt rucola på. Rul skinken sammen og læg dem på et fad.
-2.  Skær mozzarella og melon i mundrette stykker.
-3.  Rul den tørrede skinke til små “rør”
-4.  Fordel nu ost, oliven, tørret skinke, melon og basilikumblade rundt om skinkerullerne.

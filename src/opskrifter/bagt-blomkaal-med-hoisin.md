@@ -10,6 +10,38 @@ billede:
   alt: "Blomkålshaps med hoisinsauce er lækre bidder"
 kategorier: ["forret", "groensagstilbehoer", "lune-forretter", "snacks", "tilbehoer"]
 emner: ["billigt", "blomkaal", "boern", "gaester"]
+ingredienser:
+  - punkter:
+      - maengde: "1"
+        navn: "blomkål"
+      - maengde: "2"
+        enhed: "dl"
+        navn: "hvedemel"
+      - maengde: "2"
+        enhed: "dl"
+        navn: "mælk"
+      - maengde: "2"
+        enhed: "tsk"
+        navn: "sennep"
+      - maengde: "2"
+        enhed: "tsk"
+        navn: "løgpulver"
+      - maengde: "2"
+        enhed: "tsk"
+        navn: "salt"
+      - navn: "Ca 3 dl pankorasp"
+      - navn: "Ca 2 dl hoisinsauce evt plus lidt vand"
+      - navn: "Evt sesamfrø og forårsløg til pynt"
+fremgangsmaade:
+  - trin:
+      - "Tænd ovnen på 200 grader."
+      - "Pluk blomkålen i mindre stykker."
+      - "Bland mel, salt og løgpulver til en flydende dej. Pisk mælken i til blandingen er glat. Tilsæt sennep."
+      - "Dyp først blomkålsstykkerne i dejen og dernæst i pankorasp. Læg dem på en bageplade med bagepapir."
+      - "Sæt bagepladen i ovnen og bag i ca 25 minutter til de er lysebrune og sprøde."
+      - "Tag pladen ud og pensl blomkålshapserne med hoisinsauce eller dyp stykkerne i en skål med hoisinsauce. Hvis hoisinsaucen er for tyk (den kan være lidt svær at pensle på), så rør en smule vand i."
+      - "Læg hapserne tilbage på bagepladen og bag i yderligere 5 minutter."
+      - "Ved servering kan de drysses med sesamfrø og lidt fintskåret forårsløg."
 ---
 De her hapsere af bagt blomkål med hoisin er seriøst lækre!
 
@@ -19,32 +51,9 @@ Jeg serverer blomkålshapserne som tilbehør. De fungerer også glimrende som en
 
 De er bedst frisklavede. De kan dog godt spises kolde eller opvarmede, men de mister sprødheden og bliver i stedet på en måde lidt seje. Men det kan også have sin charme ;o)
 
-## Lækre sprøde hapsere af bagt blomkål med hoisin
-
--   1 blomkål
--   2 dl hvedemel
--   2 dl mælk
--   2 tsk sennep
--   2 tsk løgpulver
--   2 tsk salt
--   Ca 3 dl pankorasp
--   Ca 2 dl hoisinsauce evt plus lidt vand
--   Evt sesamfrø og forårsløg til pynt
-
 <figure><img src="/assets/img/opskrifter/bagt-blomkaal-med-hoisin/blomkaalshaps-ubagt-1.webp" alt="Lækre sprøde hapsere af bagt blomkål med hoisin" loading="lazy"></figure>
 
 <figure><img src="/assets/img/opskrifter/bagt-blomkaal-med-hoisin/blomkaalshaps-bagt-1.webp" alt="Lækre sprøde hapsere af bagt blomkål med hoisin" loading="lazy"></figure>
-
-### Sådan gør du
-
-1.  Tænd ovnen på 200 grader.
-2.  Pluk blomkålen i mindre stykker.
-3.  Bland mel, salt og løgpulver til en flydende dej. Pisk mælken i til blandingen er glat. Tilsæt sennep.
-4.  Dyp først blomkålsstykkerne i dejen og dernæst i pankorasp. Læg dem på en bageplade med bagepapir.
-5.  Sæt bagepladen i ovnen og bag i ca 25 minutter til de er lysebrune og sprøde.
-6.  Tag pladen ud og pensl blomkålshapserne med hoisinsauce eller dyp stykkerne i en skål med hoisinsauce. Hvis hoisinsaucen er for tyk (den kan være lidt svær at pensle på), så rør en smule vand i.
-7.  Læg hapserne tilbage på bagepladen og bag i yderligere 5 minutter.
-8.  Ved servering kan de drysses med sesamfrø og lidt fintskåret forårsløg.
 
 <figure><img src="/assets/img/opskrifter/bagt-blomkaal-med-hoisin/blomkaalshaps2.webp" alt="Blomkålshaps med hoisinsauce er lækre bidder, der kan serveres som tilbehør eller som små snacks før middagen" loading="lazy"><figcaption>Blomkålshaps med hoisinsauce er lækre bidder, der kan serveres som tilbehør eller som små snacks før middagen.</figcaption></figure>
 

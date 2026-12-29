@@ -10,6 +10,41 @@ billede:
   alt: "Rød spidskålssalat"
 kategorier: ["salat", "tilbehoer"]
 emner: ["edamammeboenner", "lowcarb", "nemt", "noedder", "roedkaal", "spidskaal"]
+ingredienser:
+  - gruppe: "Spidskålssalat"
+    punkter:
+      - maengde: "1"
+        navn: "rødt spidskål (det grønne kan også bruges)"
+      - maengde: "1/2"
+        navn: "pose frosne edammamebønner (kan erstattes af grønne ærter eller helt udelades)"
+      - maengde: "50-100"
+        navn: "gram feta"
+      - maengde: "2"
+        enhed: "spsk"
+        navn: "græskarkerner"
+      - maengde: "2-3"
+        enhed: "spsk"
+        navn: "tørrede tranebær eller rosiner"
+      - maengde: "2"
+        enhed: "spsk"
+        navn: "olivenolie"
+      - maengde: "4"
+        enhed: "spsk"
+        navn: "citronsaft"
+      - maengde: "1"
+        enhed: "tsk"
+        navn: "dijonsennep"
+      - maengde: "1/2"
+        enhed: "spsk"
+        navn: "flydende honning eller sukker"
+      - navn: "Salt og peber"
+fremgangsmaade:
+  - trin:
+      - "Ryst en dressing (brug evt et syltetøjsglas med låg) af olie, citronsaft, sennep, honning samt salt og peber. Smag til."
+      - "Skær spidskålen i fine strimler og bland den godt med dressingen. Lad den trække 20-30 minutter."
+      - "Hæld kogende vand over edamammebønnerne og lad dem stå 2-3 minutter. Dræn vandet fra og bland bønnerne i salaten."
+      - "Bland rosinerne i salaten."
+      - "Rist græskarnerne let på en pande. Drys dem over salaten lige før servering sammen med smuldret feta."
 ---
 Når jeg laver salater, forsøger jeg altid at få dem til at se godt ud for vi spiser jo også med øjnene.
 
@@ -18,24 +53,3 @@ Og den flotte lilla spidskål gør sig bare rigtig godt i en salat. Den grønne 
 Og som altid, forsøger jeg også at få både noget syrligt, noget sødt og lidt crunch. Her kommer syren fra citron,  det søde kommer fra tranebær eller alternativt rosiner eller småtskårne tørrede abrikoser og crunchen kommer fra riste græskarkerner.
 
 Så er alt på plads til en smags- og oplevelsesbombe til bordet!
-
-## Spidskålssalat
-
--   1 rødt spidskål (det grønne kan også bruges)
--   1/2 pose frosne edammamebønner (kan erstattes af grønne ærter eller helt udelades)
--   50-100 gram feta
--   2 spsk græskarkerner
--   2-3 spsk tørrede tranebær eller rosiner
--   2 spsk olivenolie
--   4 spsk citronsaft
--   1 tsk dijonsennep
--   1/2 spsk flydende honning eller sukker
--   Salt og peber
-
-## Sådan gør du:
-
-1.  Ryst en dressing (brug evt et syltetøjsglas med låg) af olie, citronsaft, sennep, honning samt salt og peber. Smag til.
-2.  Skær spidskålen i fine strimler og bland den godt med dressingen. Lad den trække 20-30 minutter.
-3.  Hæld kogende vand over edamammebønnerne og lad dem stå 2-3 minutter. Dræn vandet fra og bland bønnerne i salaten.
-4.  Bland rosinerne i salaten.
-5.  Rist græskarnerne let på en pande. Drys dem over salaten lige før servering sammen med smuldret feta.

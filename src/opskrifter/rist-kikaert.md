@@ -10,23 +10,29 @@ billede:
   alt: "Ristede kikærter er en skøn og sund snack. Fungerer rigtig godt som sprødt knas i supper og på salater."
 kategorier: ["forret", "pasta-ris-og-nudler-tilbehoer", "snacks", "tilbehoer"]
 emner: ["billigt", "boern", "kikaerter"]
+ingredienser:
+  - punkter:
+      - maengde: "1"
+        navn: "dåse kikærter"
+      - maengde: "1/2"
+        enhed: "spsk"
+        navn: "olivenolie"
+      - maengde: "1"
+        enhed: "tsk"
+        navn: "salt"
+      - maengde: "1"
+        enhed: "tsk"
+        navn: "stødt fennikel"
+      - maengde: "1"
+        navn: "drys cayenne"
+fremgangsmaade:
+  - trin:
+      - "Tænd ovnen på 200 grader."
+      - "Hæld væden fra kikærterne og kom dem i en pose."
+      - "Tilsæt olie og krydderier og bland det hele godt sammen."
+      - "Hæld kikærterne ud på en bageplade med bagepapir."
+      - "Sæt pladen i ovnen og rist kikærterne 20-25 minutter til de er sprøde. Vend gerne i dem undervejs."
 ---
 De ristede kikærter er en skøn snack, som smager rigtig godt sammen med et glas koldt øl. Ganen er glad og samvittigheden er ren!
 
 Kikærterne er nemme at lave, kan holde sig sprøde et par dage og kan bruges som knasende tilbehør til supper og som drys på salater.
-
-## Ristede kikærter
-
--   1 dåse kikærter
--   1/2 spsk olivenolie
--   1 tsk salt
--   1 tsk stødt fennikel
--   1 drys cayenne
-
-### Sådan gør du
-
-1.  Tænd ovnen på 200 grader.
-2.  Hæld væden fra kikærterne og kom dem i en pose.
-3.  Tilsæt olie og krydderier og bland det hele godt sammen.
-4.  Hæld kikærterne ud på en bageplade med bagepapir.
-5.  Sæt pladen i ovnen og rist kikærterne 20-25 minutter til de er sprøde. Vend gerne i dem undervejs.

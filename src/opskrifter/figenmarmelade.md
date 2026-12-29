@@ -9,8 +9,32 @@ billede:
   fil: "/assets/img/opskrifter/figenmarmelade.webp"
   alt: "Figenmarmelade"
 kategorier: ["laekkerier", "marmelade-og-saft", "marmelade-morgenmad-og-broed", "morgenmad-og-broed", "sovs-dips-og-dressinger", "syltet"]
+ingredienser:
+  - punkter:
+      - maengde: "250"
+        enhed: "g"
+        navn: "figner"
+      - navn: "Vand"
+      - maengde: "2"
+        navn: "økologiske appelsiner, saft og fintrevet skal"
+      - maengde: "1/2"
+        navn: "økologisk citron, saft og fintrevet skal"
+      - maengde: "300"
+        enhed: "g"
+        navn: "sukker"
+      - maengde: "4"
+        navn: "hele nelliker"
+      - navn: "Kogende vand og flydende Atamon til at skylle glassene i"
+fremgangsmaade:
+  - trin:
+      - "Klip figner i mindre stykker med en saks og kom dem i en skål. Dæk med koldt vand."
+      - "Lad stå op til et døgn. Vend gerne i dem ind i mellem."
+      - "Hak figner inkl. udblødningsvand i en minihakker, foodprocessor eller blender. Det skal ikke være fuldstændig pureret, der må stadig gerne være stykker af figen."
+      - "Kog figenmassen i 10 minutter sammen med saft og skal af appelsiner og citron."
+      - "Tilsæt syltesukker og nelliker og kog videre i 25 minutter."
+      - "Hæld på skoldede glas, der er rystet med lidt flydende atamon."
 ---
-### Dette er opskriften på min mors figenmarmelade.
+## Dette er opskriften på min mors figenmarmelade.
 
 Hun fandt på den engang hun fandt en pakke meget tørre og meget kedelige figner gemt bagerst i et skab lang tid efter jul. Og som en god husmor smider man jo ikke noget ud! Man finder på noget at bruge tingene til. Og det blev så til denne figenmarmelade, og heldigvis for det! Den er simpelthen skøn. Jeg elsker den! Og jeg laver selv et par glas hvert år til jul, helst en dobbelt portion.
 
@@ -21,25 +45,6 @@ Marmeladen smager fantastisk sammen med ost, f.eks. på ostebordet eller bare p�
 Af portionen her bliver ca. 2 glas à 400 gram, men det kommer an på hvor meget vand og saft der kommer i. Så det bedste er at klargøre 3 glas.
 
 > Vigtigt! Marmeladen skal være meget varm når du kommer den på de skoldede glas. Og du skal fylde glasset HELT op. Det er med til at konservere marmeladen, så den kan holde længere.
-
-## Mors figenmarmelade
-
--   250 g figner
--   Vand
--   2 økologiske appelsiner, saft og fintrevet skal
--   1/2 økologisk citron, saft og fintrevet skal
--   300 g sukker 
--   4 hele nelliker
--   Kogende vand og flydende Atamon til at skylle glassene i
-
-### Sådan gør du
-
-1.  Klip figner i mindre stykker med en saks og kom dem i en skål. Dæk med koldt vand.
-2.  Lad stå op til et døgn. Vend gerne i dem ind i mellem.
-3.  Hak figner inkl. udblødningsvand i en minihakker, foodprocessor eller blender. Det skal ikke være fuldstændig pureret, der må stadig gerne være stykker af figen.
-4.  Kog figenmassen i 10 minutter sammen med saft og skal af appelsiner og citron.
-5.  Tilsæt syltesukker og nelliker og kog videre i 25 minutter.
-6.  Hæld på skoldede glas, der er rystet med lidt flydende atamon.
 
 <figure><img src="/assets/img/opskrifter/figenmarmelade/figenmarmelade.webp" alt="Figenmarmelade smager fantastisk sammen med ost" loading="lazy"><figcaption>Figenmarmelade smager fantastisk sammen med ost</figcaption></figure>
 
