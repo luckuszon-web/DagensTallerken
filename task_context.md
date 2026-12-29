@@ -5,6 +5,7 @@
 - Søgning, filtre, emnevælger, portionsregner, print, dagens forslag, JSON-LD, llms.txt, 404 og viderestillinger.
 - Trinbilleder i brødteksten er hentet. 43 ældre opskrifter har fået opskriftskort ud fra teksten.
 - Ugens madplan efter ønsker, med indkøbsseddel, delelink og print. Tilbud er fravalgt af ejeren.
+- Tøm køleskabet, kogetilstand med ure og Min kogebog (gemte retter, noter, madplaner og kopi som fil). Alt ligger i browseren, uden login.
 - Preview: https://dagenstallerken-preview.nexter.workers.dev (noindex). Udgives med `npm run preview`.
 
 ## Besluttet

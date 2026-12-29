@@ -1,4 +1,8 @@
 import { retter, norm } from "./data.js";
+import { saetHjerter, visHjerte } from "./hjerte.js";
+
+saetHjerter();
+document.querySelectorAll(".gem[data-gem]").forEach((b) => { visHjerte(b); b.hidden = false; });
 
 // Mobilmenu med luk-ikon og Escape.
 const menu = document.getElementById("menu"), menuknap = document.querySelector(".menuknap");

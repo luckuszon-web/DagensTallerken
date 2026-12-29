@@ -11,9 +11,9 @@
   "nav": [
     { "label": "Aftensmad", "url": "/alle-opskrifter/aftensmad/" },
     { "label": "Madplan", "url": "/madplan/" },
+    { "label": "Tøm køleskabet", "url": "/toem-koeleskabet/" },
     { "label": "Alle opskrifter", "url": "/alle-opskrifter/" },
     { "label": "Inspiration", "url": "/category/inspiration/" },
-    { "label": "Basislager", "url": "/basislager/" },
     { "label": "Om", "url": "/velkommen/" }
   ],
   "social": [

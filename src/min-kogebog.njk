@@ -1,0 +1,31 @@
+---
+layout: layouts/side.njk
+permalink: /min-kogebog/
+title: Min kogebog
+metaTitle: Min kogebog | Dagens tallerken
+description: Dine gemte opskrifter, egne noter og madplaner fra Dagens tallerken.
+script: kogebog.js
+noindex: true
+templateEngineOverride: njk
+---
+<noscript><p>Kogebogen kræver JavaScript.</p></noscript>
+<div data-app hidden>
+  <div class="tom" data-tom hidden>
+    <p class="intro">Din kogebog er tom. Tryk på hjertet ved en opskrift, så ligger den her næste gang.</p>
+    <div class="knapper vaerktoej"><a class="knap" href="/alle-opskrifter/aftensmad/">Find aftensmad</a></div>
+  </div>
+  <section data-retter hidden>
+    <div class="linje"><h2 class="tal" data-tal></h2></div>
+    <label class="skjult" for="find">Søg i dine opskrifter og noter</label>
+    <input class="tekstfelt find" id="find" type="search" placeholder="Søg i dine opskrifter og noter" hidden>
+    <ul class="gitter" data-liste></ul>
+    <p class="tom" role="status" data-ingen hidden>Ingen af dine opskrifter passer.</p>
+  </section>
+  <section class="planer" data-planer hidden><h2>Dine madplaner</h2><ul data-planliste></ul></section>
+  <section class="kopi">
+    <h2>Tag kogebogen med</h2>
+    <p>Kogebogen ligger kun i den browser, du bruger nu. Rydder du browseren, forsvinder den. Hent en kopi, og læg den ind på din nye telefon eller computer.</p>
+    <div class="knapper vaerktoej"><button class="knap-stille" type="button" data-hent>Hent en kopi</button><button class="knap-stille" type="button" data-laeg>Læg en kopi ind</button><input type="file" accept=".json,application/json" data-fil hidden></div>
+    <p class="besked" role="status" data-besked hidden></p>
+  </section>
+</div>

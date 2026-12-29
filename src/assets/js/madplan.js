@@ -1,4 +1,5 @@
 // Viser madplanen. Selve beregningen ligger i plan.js.
+import { gemPlan } from "./gemt.js";
 import { deltes, fraLink, indkoeb, lavPlan, MAKS_AFTENER, raavarer, tilLink } from "./plan.js";
 
 const $ = (v) => document.querySelector(v), rod = new URL("../../", import.meta.url), NOEGLE = "madplan";
@@ -108,6 +109,7 @@ $("[data-del]").addEventListener("click", async ({ currentTarget: knap }) => {
   if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: "Vores madplan", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
   await kopier(knap, url, "Linket er kopieret");
 });
+$("[data-gem-plan]").addEventListener("click", ({ currentTarget: knap }) => kvitter(knap, gemPlan(plan.filter(Boolean).map((r) => r.s), t.personer) ? "Gemt i min kogebog" : "Browseren vil ikke gemme"));
 $("[data-kopier]").addEventListener("click", ({ currentTarget: knap }) => kopier(knap, visSeddel().map((g) => [g.titel, ...g.linjer.filter((l) => !t.streget.includes(l.id)).map((l) => `- ${[l.maengde, l.navn, l.hver && `à ${l.hver}`].filter(Boolean).join(" ")}`)]).filter((g) => g.length > 1).map((g) => g.join("\n")).join("\n\n"), "Sedlen er kopieret"));
 $("[data-print]").addEventListener("click", () => print());
 $("[data-forfra]").addEventListener("click", () => {
